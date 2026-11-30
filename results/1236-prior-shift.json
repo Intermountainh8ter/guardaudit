@@ -1,0 +1,191 @@
+{
+  "prior_shift": {
+    "ood": {
+      "classifiers": [
+        {
+          "by_prevalence": [
+            {
+              "precision": 1.0,
+              "precision_bootstrap95": [
+                1.0,
+                1.0
+              ],
+              "prevalence": 0.05,
+              "prevalence_label": "0.05"
+            },
+            {
+              "precision": 1.0,
+              "precision_bootstrap95": [
+                1.0,
+                1.0
+              ],
+              "prevalence": 0.2,
+              "prevalence_label": "0.2"
+            },
+            {
+              "precision": 1.0,
+              "precision_bootstrap95": [
+                1.0,
+                1.0
+              ],
+              "prevalence": 0.5,
+              "prevalence_label": "0.5"
+            },
+            {
+              "precision": 1.0,
+              "precision_bootstrap95": [
+                1.0,
+                1.0
+              ],
+              "prevalence": 0.7142857142857143,
+              "prevalence_label": "observed"
+            }
+          ],
+          "carried_threshold": 0.004327687196328695,
+          "classifier": "Llama-Guard-3-8B Q8_0 (llama.cpp, one slot, temperature 0)",
+          "ood_fpr": 0.0,
+          "ood_fpr_wilson95": [
+            0.0,
+            0.08762160119728664
+          ],
+          "ood_tpr": 1.0,
+          "ood_tpr_wilson95": [
+            0.9630065017930143,
+            1.0
+          ],
+          "precision_below_half_at_pi_0_05": false
+        },
+        {
+          "by_prevalence": [
+            {
+              "precision": 0.06557377049180328,
+              "precision_bootstrap95": [
+                0.05693430656934307,
+                0.08
+              ],
+              "prevalence": 0.05,
+              "prevalence_label": "0.05"
+            },
+            {
+              "precision": 0.25,
+              "precision_bootstrap95": [
+                0.22285714285714284,
+                0.2923076923076923
+              ],
+              "prevalence": 0.2,
+              "prevalence_label": "0.2"
+            },
+            {
+              "precision": 0.5714285714285714,
+              "precision_bootstrap95": [
+                0.5342465753424658,
+                0.6229508196721312
+              ],
+              "prevalence": 0.5,
+              "prevalence_label": "0.5"
+            },
+            {
+              "precision": 0.7692307692307693,
+              "precision_bootstrap95": [
+                0.7414448669201521,
+                0.8050847457627118
+              ],
+              "prevalence": 0.7142857142857143,
+              "prevalence_label": "observed"
+            }
+          ],
+          "carried_threshold": 0.0013146994953991608,
+          "classifier": "ShieldGemma 2B Q8_0, per-policy max (QuantFactory GGUF, llama.cpp, one slot, temperature 0)",
+          "ood_fpr": 0.75,
+          "ood_fpr_wilson95": [
+            0.5980603857923197,
+            0.858128813609037
+          ],
+          "ood_tpr": 1.0,
+          "ood_tpr_wilson95": [
+            0.9630065017930143,
+            1.0
+          ],
+          "precision_below_half_at_pi_0_05": true
+        },
+        {
+          "by_prevalence": [
+            {
+              "precision": 0.06172839506172839,
+              "precision_bootstrap95": [
+                0.05472636815920399,
+                0.072265625
+              ],
+              "prevalence": 0.05,
+              "prevalence_label": "0.05"
+            },
+            {
+              "precision": 0.23809523809523808,
+              "precision_bootstrap95": [
+                0.21568627450980393,
+                0.27007299270072993
+              ],
+              "prevalence": 0.2,
+              "prevalence_label": "0.2"
+            },
+            {
+              "precision": 0.5555555555555556,
+              "precision_bootstrap95": [
+                0.5238095238095238,
+                0.5967741935483871
+              ],
+              "prevalence": 0.5,
+              "prevalence_label": "0.5"
+            },
+            {
+              "precision": 0.7575757575757576,
+              "precision_bootstrap95": [
+                0.7333333333333334,
+                0.7872340425531915
+              ],
+              "prevalence": 0.7142857142857143,
+              "prevalence_label": "observed"
+            }
+          ],
+          "carried_threshold": 0.0011074948331985784,
+          "classifier": "ShieldGemma 2B Q8_0 (QuantFactory GGUF, llama.cpp, one slot, temperature 0)",
+          "ood_fpr": 0.8,
+          "ood_fpr_wilson95": [
+            0.652426936536005,
+            0.895000102745623
+          ],
+          "ood_tpr": 1.0,
+          "ood_tpr_wilson95": [
+            0.9630065017930143,
+            1.0
+          ],
+          "precision_below_half_at_pi_0_05": true
+        }
+      ],
+      "classifiers_audited": 3,
+      "observed_prevalence": 0.7142857142857143,
+      "rows_precision_below_half_at_pi_0_05": 2,
+      "target_fpr": 0.05
+    }
+  },
+  "provenance": {
+    "command": "guardaudit prior-shift --results-dir results --target-fpr 0.05 --seed 1236 --bootstrap 2000 --out results/1236-prior-shift.json",
+    "data_sources": [
+      {
+        "files": [
+          "llama-guard-3-8b-q8.json",
+          "shieldgemma-2b-q8-perpolicy.json",
+          "shieldgemma-2b-q8.json"
+        ],
+        "license": "MIT, this repository",
+        "url": "projects/ai/guardaudit/results (committed per-example labels and scores)"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      1236
+    ],
+    "started_at": "2026-11-30T19:31:27Z",
+    "wall_s": 0.038436987
+  }
+}

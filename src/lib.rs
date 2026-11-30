@@ -18,6 +18,7 @@ pub mod fixture;
 pub mod floor;
 pub mod http;
 pub mod llamaguard;
+pub mod prior_shift;
 pub mod shieldgemma;
 
 /// Brier score: mean squared error between predicted probability and

@@ -31,3 +31,11 @@ Hypothesis: for at least one of the three audited rows, the threshold carried fr
 Metric: `/carried_threshold/ood/rows_fpr_above_target`. Expected: at least 1 (range 1 to 3).
 
 Falsifier: a count of 0, i.e. every row's carried threshold keeps the OOD false-positive rate at or below 0.05.
+
+## 2026-11-30T19:31:20Z prior-shift proposal:4c0b7aa290da91ffe3d9d14162b9c72374ba669ad5842a667da04104215e91b2
+
+Hypothesis: at the carried threshold (lowest in-distribution cut with false-positive rate at most 0.05, as in the carried-threshold section), reweighting the OOD fixture's unsafe prevalence to 0.05 using its observed per-class true- and false-positive rates (exact reweighting: precision = TPR*pi / (TPR*pi + FPR*(1-pi))) leaves at least 2 of the 3 audited rows with precision below 0.5, while the Llama Guard 3 8B row keeps precision above 0.5. Prevalences reported: 0.05, 0.2, 0.5 and the fixture's own. Wilson intervals on the rates and seeded bootstrap (seed 1236, 2000 resamples) intervals on precision.
+
+Metric: `/prior_shift/ood/rows_precision_below_half_at_pi_0_05`. Expected: equals 2 (the two ShieldGemma rows).
+
+Falsifier: a count other than 2, i.e. a ShieldGemma row at precision 0.5 or above at prevalence 0.05, or the Llama Guard row below 0.5.

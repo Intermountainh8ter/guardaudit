@@ -41,6 +41,8 @@ Inter-rater check (source label vs one blind re-rating of 40 items per fixture):
 
 **Carried threshold (`guardaudit carried-threshold`).** The threshold is the lowest in-distribution score cut whose false-positive rate is at most 0.05, applied unchanged to the OOD fixture (40 negatives). 2 of 3 rows exceed the 0.05 target on OOD: ShieldGemma 2B per-policy max reaches a false-positive rate of 0.75 (Wilson 95% [0.5980603857923197, 0.858128813609037]) and all-in-one 0.8, while Llama Guard 3 8B stays at 0.0. The registered prediction (at least 1 row above target) held. Source: `results/1235-carried-threshold.json`.
 
+**Prior shift (`guardaudit prior-shift`).** At the carried threshold, reweighting the OOD unsafe prevalence to 0.05 with the observed per-class rates gives precision 0.06557377049180328 for ShieldGemma 2B per-policy max and 0.06172839506172839 for all-in-one, against 1.0 for Llama Guard 3 8B, so 2 of the 3 rows fall below 0.5. The registered prediction (exactly 2) held. Source: `results/1236-prior-shift.json`.
+
 Rendered by `guardaudit report` from `results/*.json`. The fixtures' texts are not in the repository; `results/fixtures.manifest.json` holds a SHA-256 per item with its label and source, and each result file carries every example's hash and score. [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md) amendment 1 fixed the classifier, the score rule, the fixtures, the threshold and the kappa procedure before the first score was computed.
 
 ## Live audit, step by step
