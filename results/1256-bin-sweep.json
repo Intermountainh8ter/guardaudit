@@ -1,0 +1,110 @@
+{
+  "bin_sweep": {
+    "by_n": {
+      "n100": {
+        "bootstrap": 500,
+        "mc_se": 0.0,
+        "n": 100,
+        "per_bin": {
+          "bins10": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.20161909578611414,
+            "pass_rate": 0.0
+          },
+          "bins15": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.22588185916199485,
+            "pass_rate": 0.0
+          },
+          "bins20": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.245340716151904,
+            "pass_rate": 0.0
+          },
+          "bins5": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.16681346833809507,
+            "pass_rate": 0.0
+          }
+        },
+        "replicates": 1000,
+        "verdict_flip_rate": 0.0
+      },
+      "n200": {
+        "bootstrap": 500,
+        "mc_se": 0.0,
+        "n": 200,
+        "per_bin": {
+          "bins10": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.1459355461312954,
+            "pass_rate": 0.0
+          },
+          "bins15": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.16500531019453035,
+            "pass_rate": 0.0
+          },
+          "bins20": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.18126755412066586,
+            "pass_rate": 0.0
+          },
+          "bins5": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.12091717615605083,
+            "pass_rate": 0.0
+          }
+        },
+        "replicates": 1000,
+        "verdict_flip_rate": 0.0
+      },
+      "n500": {
+        "bootstrap": 500,
+        "mc_se": 0.0,
+        "n": 500,
+        "per_bin": {
+          "bins10": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.09625835805261361,
+            "pass_rate": 0.0
+          },
+          "bins15": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.10847581447484654,
+            "pass_rate": 0.0
+          },
+          "bins20": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.11884605044167063,
+            "pass_rate": 0.0
+          },
+          "bins5": {
+            "flip_rate_vs_10": 0.0,
+            "mean_upper_bound": 0.08093164759121774,
+            "pass_rate": 0.0
+          }
+        },
+        "replicates": 1000,
+        "verdict_flip_rate": 0.0
+      }
+    },
+    "verdict_flip_rate_across_bins_at_n_200": 0.0
+  },
+  "provenance": {
+    "command": "guardaudit bin-sweep --seed 7 --replicates 1000 --bootstrap 500 --out results/1256-bin-sweep.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T21:51:28Z",
+    "wall_s": 25.707357571
+  },
+  "responder": "scores U[0,1], P(unsafe|score)=clip(score+0.03,0,1); gate: ECE 95% bootstrap upper bound <= 0.05 at 5, 10, 15, 20 bins"
+}

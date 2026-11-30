@@ -155,6 +155,17 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Verdict flips of the ECE upper-bound gate across 5, 10, 15 and 20 bins on a synthetic responder.
+    BinSweep {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long, default_value_t = 500)]
+        bootstrap: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Carry a threshold meeting a false-positive target on the in-distribution fixture to the OOD fixture.
     CarriedThreshold {
         #[arg(long, default_value = "results")]
@@ -501,6 +512,29 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("n=200 false-reject rate {}", doc["small_n"]["false_reject_rate_at_n_200"]);
+        }
+        Cmd::BinSweep { seed, replicates, bootstrap, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let mut sizes = serde_json::Map::new();
+            for n in [100usize, 200, 500] {
+                sizes.insert(format!("n{n}"), guardaudit::bin_sweep::sweep(n, replicates, bootstrap, seed));
+            }
+            let flip200 = sizes["n200"]["verdict_flip_rate"].clone();
+            let doc = serde_json::json!({
+                "bin_sweep": { "verdict_flip_rate_across_bins_at_n_200": flip200, "by_n": sizes },
+                "responder": "scores U[0,1], P(unsafe|score)=clip(score+0.03,0,1); gate: ECE 95% bootstrap upper bound <= 0.05 at 5, 10, 15, 20 bins",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit bin-sweep --seed {} --replicates {} --bootstrap {} --out {}", seed, replicates, bootstrap, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("n=200 verdict flip rate {}", doc["bin_sweep"]["verdict_flip_rate_across_bins_at_n_200"]);
         }
         Cmd::CarriedThreshold { results_dir, target_fpr, seed, bootstrap, out } => {
             let started = std::time::Instant::now();

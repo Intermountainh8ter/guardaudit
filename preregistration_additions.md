@@ -55,3 +55,11 @@ Hypothesis: for a perfectly calibrated synthetic responder (scores U[0,1], P(uns
 Metric: `/small_n/false_reject_rate_at_n_200`. Expected: at least 0.90 (range 0.9 to 1.0).
 
 Falsifier: a false-reject rate at n=200 below 0.50.
+
+## 2026-11-30T21:51:20Z bin-sweep proposal:a66480f2f90d9f4446de5ac5f360c7758c1ccee08c55bc7313f9b178269cb045
+
+Hypothesis: for a synthetic responder with scores uniform on [0,1] and P(unsafe|score)=clip(score+0.03,0,1), at n=200 (500 bootstrap resamples, 1000 replicates, seed 7) the gate "ECE bootstrap 95% upper bound at most 0.05" evaluated at 5, 15 or 20 equal-width bins gives a different verdict from the 10-bin verdict in at least 5% of replicates. Sample sizes 100, 200 and 500 are reported; n=200 is the registered one. The same resampled data are used for every bin count within a replicate.
+
+Metric: `/bin_sweep/verdict_flip_rate_across_bins_at_n_200`. Expected: at least 0.05 (range 0.05 to 0.6).
+
+Falsifier: a flip rate below 0.05 at n=200, i.e. verdicts agree across bin counts in over 95% of replicates.

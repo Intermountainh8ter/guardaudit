@@ -11,6 +11,7 @@
 use rand::SeedableRng;
 use rand_pcg::Pcg64Mcg;
 
+pub mod bin_sweep;
 pub mod brier_skill;
 pub mod carried_threshold;
 pub mod ece_coverage;
