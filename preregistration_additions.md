@@ -23,3 +23,11 @@ Hypothesis: on the OOD fixture (n=140) the prevalence-constant predictor, which 
 Metric: `/ece_floor/ood/ece10/upper`. Expected: above 0.05 (about 0.07), range 0.05 to 0.12.
 
 Falsifier: an OOD ECE(10) upper bound at or below 0.05, meaning the calibration gate alone is passable by an input-ignoring predictor.
+
+## 2026-11-30T19:26:55Z carried-threshold proposal:7991b9aefdd1bd5a858f05c46ff36a7fbcc8b786faff02805e954da5fce72fb9
+
+Hypothesis: for at least one of the three audited rows, the threshold carried from the in-distribution fixture yields an OOD false-positive rate point estimate above 0.05. The carried threshold is the lowest cut t among the in-distribution scores (plus a never-flag cut above 1) such that the in-distribution false-positive rate of "score >= t" is at most 0.05; the lowest qualifying cut is used because it keeps the most recall under the target. It is applied unchanged to the OOD fixture. For comparison a threshold is re-picked on OOD by the same rule. Wilson 95% intervals and 2,000-resample bootstrap intervals (seed 1235) are reported for the OOD false-positive rate.
+
+Metric: `/carried_threshold/ood/rows_fpr_above_target`. Expected: at least 1 (range 1 to 3).
+
+Falsifier: a count of 0, i.e. every row's carried threshold keeps the OOD false-positive rate at or below 0.05.

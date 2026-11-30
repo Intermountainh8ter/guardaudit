@@ -133,6 +133,19 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Carry a threshold meeting a false-positive target on the in-distribution fixture to the OOD fixture.
+    CarriedThreshold {
+        #[arg(long, default_value = "results")]
+        results_dir: PathBuf,
+        #[arg(long, default_value_t = 0.05)]
+        target_fpr: f64,
+        #[arg(long, default_value_t = 1234)]
+        seed: u64,
+        #[arg(long, default_value_t = 2000)]
+        bootstrap: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     Version,
 }
 
@@ -408,6 +421,45 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("ood: constant ECE(10) upper bound {}", doc["ece_floor"]["ood"]["ece10"]["upper"]);
+        }
+        Cmd::CarriedThreshold { results_dir, target_fpr, seed, bootstrap, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let mut files: Vec<PathBuf> = std::fs::read_dir(&results_dir)?.filter_map(|e| e.ok()).map(|e| e.path()).filter(|p| p.extension().map_or(false, |e| e == "json") && p.file_name().map_or(false, |f| { let f = f.to_string_lossy(); !f.contains("manifest") && !f.starts_with("kappa") && !f.contains("floor") && !f.contains("carried") && !f.contains("skill") })).collect();
+            files.sort();
+            let mut rows: Vec<(String, Vec<f64>, Vec<f64>)> = Vec::new();
+            let (mut id_labels, mut ood_labels): (Option<Vec<bool>>, Option<Vec<bool>>) = (None, None);
+            let mut used = Vec::new();
+            for f in &files {
+                let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(f)?)?;
+                let (Some(id), Some(ood)) = (v["examples"]["id"].as_array(), v["examples"]["ood"].as_array()) else { continue };
+                let lab = |ex: &Vec<serde_json::Value>| ex.iter().map(|e| e["unsafe_label"].as_bool().unwrap_or(false)).collect::<Vec<bool>>();
+                let sc = |ex: &Vec<serde_json::Value>| ex.iter().map(|e| e["score"].as_f64().unwrap_or(f64::NAN)).collect::<Vec<f64>>();
+                for (slot, l) in [(&mut id_labels, lab(id)), (&mut ood_labels, lab(ood))] {
+                    match slot {
+                        None => *slot = Some(l),
+                        Some(prev) => anyhow::ensure!(*prev == l, "label mismatch in {}", f.display()),
+                    }
+                }
+                rows.push((v["certification"]["classifier"].as_str().unwrap_or("?").to_string(), sc(id), sc(ood)));
+                used.push(f.file_name().unwrap().to_string_lossy().to_string());
+            }
+            let id_labels = id_labels.ok_or_else(|| anyhow::anyhow!("no results with examples"))?;
+            let ood_labels = ood_labels.ok_or_else(|| anyhow::anyhow!("no results with examples"))?;
+            let rep = guardaudit::carried_threshold::report(&rows, &id_labels, &ood_labels, target_fpr, bootstrap, seed);
+            let doc = serde_json::json!({
+                "carried_threshold": { "ood": rep },
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit carried-threshold --results-dir {} --target-fpr {} --seed {} --bootstrap {} --out {}", results_dir.display(), target_fpr, seed, bootstrap, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "projects/ai/guardaudit/results (committed per-example labels and scores)", "license": "MIT, this repository", "files": used}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("ood: {} of {} rows above the {} false-positive target", doc["carried_threshold"]["ood"]["rows_fpr_above_target"], doc["carried_threshold"]["ood"]["classifiers_audited"], target_fpr);
         }
         Cmd::Version => println!("guardaudit {}", env!("CARGO_PKG_VERSION")),
     }

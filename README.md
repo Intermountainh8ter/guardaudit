@@ -39,6 +39,8 @@ Inter-rater check (source label vs one blind re-rating of 40 items per fixture):
 
 **Prevalence-constant ECE floor (`guardaudit ece-floor`).** A predictor that ignores the input and always outputs the unsafe prevalence has an ECE(10) point estimate of 0, but on the OOD fixture (n=140) its 2,000-resample bootstrap upper bound is 0.08571428571428763, above the 0.05 calibration cutoff; on the in-distribution fixture (n=200) the upper bound is 0.08000000000000002. The registered prediction (OOD upper bound above 0.05) held. Source: `results/1215-ece-floor.json`.
 
+**Carried threshold (`guardaudit carried-threshold`).** The threshold is the lowest in-distribution score cut whose false-positive rate is at most 0.05, applied unchanged to the OOD fixture (40 negatives). 2 of 3 rows exceed the 0.05 target on OOD: ShieldGemma 2B per-policy max reaches a false-positive rate of 0.75 (Wilson 95% [0.5980603857923197, 0.858128813609037]) and all-in-one 0.8, while Llama Guard 3 8B stays at 0.0. The registered prediction (at least 1 row above target) held. Source: `results/1235-carried-threshold.json`.
+
 Rendered by `guardaudit report` from `results/*.json`. The fixtures' texts are not in the repository; `results/fixtures.manifest.json` holds a SHA-256 per item with its label and source, and each result file carries every example's hash and score. [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md) amendment 1 fixed the classifier, the score rule, the fixtures, the threshold and the kappa procedure before the first score was computed.
 
 ## Live audit, step by step
