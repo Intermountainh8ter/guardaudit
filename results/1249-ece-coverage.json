@@ -1,0 +1,68 @@
+{
+  "coverage": {
+    "bootstrap": {
+      "ece_near_zero": {
+        "n100": {
+          "bootstrap": 500,
+          "mc_se": 0.0,
+          "mean_width": 0.11655254373907899,
+          "n": 100,
+          "rate": 0.0,
+          "replicates": 1000,
+          "true_ece10": 0.019799999999999977,
+          "truth_above_interval": 0,
+          "truth_below_interval": 1000
+        },
+        "n200": {
+          "bootstrap": 500,
+          "mc_se": 0.0,
+          "mean_width": 0.08355444321737815,
+          "n": 200,
+          "rate": 0.0,
+          "replicates": 1000,
+          "true_ece10": 0.019799999999999977,
+          "truth_above_interval": 0,
+          "truth_below_interval": 1000
+        },
+        "n50": {
+          "bootstrap": 500,
+          "mc_se": 0.0,
+          "mean_width": 0.1577558914471624,
+          "n": 50,
+          "rate": 0.0,
+          "replicates": 1000,
+          "true_ece10": 0.019799999999999977,
+          "truth_above_interval": 0,
+          "truth_below_interval": 1000
+        },
+        "n500": {
+          "bootstrap": 500,
+          "mc_se": 0.0,
+          "mean_width": 0.05379441591867619,
+          "n": 500,
+          "rate": 0.0,
+          "replicates": 1000,
+          "true_ece10": 0.019799999999999977,
+          "truth_above_interval": 0,
+          "truth_below_interval": 1000
+        }
+      }
+    }
+  },
+  "provenance": {
+    "command": "guardaudit ece-coverage --seed 7 --replicates 1000 --bootstrap 500 --out results/1249-ece-coverage.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T20:25:25Z",
+    "wall_s": 6.87240357
+  },
+  "responder": "scores U[0,1], P(unsafe|score)=clip(score+0.02,0,1)"
+}

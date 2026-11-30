@@ -39,3 +39,11 @@ Hypothesis: at the carried threshold (lowest in-distribution cut with false-posi
 Metric: `/prior_shift/ood/rows_precision_below_half_at_pi_0_05`. Expected: equals 2 (the two ShieldGemma rows).
 
 Falsifier: a count other than 2, i.e. a ShieldGemma row at precision 0.5 or above at prevalence 0.05, or the Llama Guard row below 0.5.
+
+## 2026-11-30T20:25:18Z ece-coverage proposal:c9d57f14eaf7c8209d58e1df97cfacc9420e8ddbcacc4ff162bd2023fa8abdf0
+
+Hypothesis: for a synthetic responder with scores uniform on [0,1] and P(unsafe|score)=clip(score+0.02,0,1), whose true binned ECE(10) is computed analytically, the 95% percentile bootstrap interval used by the calibration gate (500 resamples, 1000 replicates, seed 7) contains the true ECE(10) in fewer than 0.93 of replicates at n=100. Sample sizes 50, 100, 200 and 500 are reported; n=100 is the registered one.
+
+Metric: `/coverage/bootstrap/ece_near_zero/n100/rate`. Expected: below 0.93 (range 0.3 to 0.93).
+
+Falsifier: a coverage rate of 0.93 or higher at n=100, meaning the gate's bootstrap interval is near nominal in this regime.

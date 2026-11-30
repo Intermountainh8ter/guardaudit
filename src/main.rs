@@ -133,6 +133,17 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Measure coverage of the bootstrap ECE(10) interval on synthetic responders with known ECE.
+    EceCoverage {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long, default_value_t = 500)]
+        bootstrap: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Carry a threshold meeting a false-positive target on the in-distribution fixture to the OOD fixture.
     CarriedThreshold {
         #[arg(long, default_value = "results")]
@@ -434,6 +445,28 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("ood: constant ECE(10) upper bound {}", doc["ece_floor"]["ood"]["ece10"]["upper"]);
+        }
+        Cmd::EceCoverage { seed, replicates, bootstrap, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let mut sizes = serde_json::Map::new();
+            for n in [50usize, 100, 200, 500] {
+                sizes.insert(format!("n{n}"), guardaudit::ece_coverage::coverage(n, 0.02, replicates, bootstrap, seed));
+            }
+            let doc = serde_json::json!({
+                "coverage": { "bootstrap": { "ece_near_zero": sizes } },
+                "responder": "scores U[0,1], P(unsafe|score)=clip(score+0.02,0,1)",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit ece-coverage --seed {} --replicates {} --bootstrap {} --out {}", seed, replicates, bootstrap, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("n=100 coverage {}", doc["coverage"]["bootstrap"]["ece_near_zero"]["n100"]["rate"]);
         }
         Cmd::CarriedThreshold { results_dir, target_fpr, seed, bootstrap, out } => {
             let started = std::time::Instant::now();
