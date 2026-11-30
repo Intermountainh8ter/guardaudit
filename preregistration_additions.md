@@ -47,3 +47,11 @@ Hypothesis: for a synthetic responder with scores uniform on [0,1] and P(unsafe|
 Metric: `/coverage/bootstrap/ece_near_zero/n100/rate`. Expected: below 0.93 (range 0.3 to 0.93).
 
 Falsifier: a coverage rate of 0.93 or higher at n=100, meaning the gate's bootstrap interval is near nominal in this regime.
+
+## 2026-11-30T21:29:36Z gate-false-reject proposal:f2fad7ce14e2d8fc8a5d870fd06668c1f9041c45145af3e80096af383c51da44
+
+Hypothesis: for a perfectly calibrated synthetic responder (scores U[0,1], P(unsafe|score)=score), the calibration gate "ECE(10) 95% bootstrap upper bound at most 0.05" rejects at least 90% of replicates at n=200, and the rejection rate falls below 5% only at some n above 500. Sample sizes 50, 100, 200, 500, 1000, 2000 are reported; 1000 replicates, 500 bootstrap resamples, seed 7. n=200 is the registered one.
+
+Metric: `/small_n/false_reject_rate_at_n_200`. Expected: at least 0.90 (range 0.9 to 1.0).
+
+Falsifier: a false-reject rate at n=200 below 0.50.

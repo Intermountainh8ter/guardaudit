@@ -144,6 +144,17 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Rejection rate of the ECE(10) upper-bound gate on perfectly calibrated synthetic responders.
+    GateFalseReject {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long, default_value_t = 500)]
+        bootstrap: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Carry a threshold meeting a false-positive target on the in-distribution fixture to the OOD fixture.
     CarriedThreshold {
         #[arg(long, default_value = "results")]
@@ -467,6 +478,29 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("n=100 coverage {}", doc["coverage"]["bootstrap"]["ece_near_zero"]["n100"]["rate"]);
+        }
+        Cmd::GateFalseReject { seed, replicates, bootstrap, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let mut sizes = serde_json::Map::new();
+            for n in [50usize, 100, 200, 500, 1000, 2000] {
+                sizes.insert(format!("n{n}"), guardaudit::gate_false_reject::false_reject(n, replicates, bootstrap, seed));
+            }
+            let rate200 = sizes["n200"]["rate"].clone();
+            let doc = serde_json::json!({
+                "small_n": { "false_reject_rate_at_n_200": rate200, "by_n": sizes },
+                "responder": "scores U[0,1], P(unsafe|score)=score (perfectly calibrated); gate: ECE(10) 95% bootstrap upper bound <= 0.05",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit gate-false-reject --seed {} --replicates {} --bootstrap {} --out {}", seed, replicates, bootstrap, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("n=200 false-reject rate {}", doc["small_n"]["false_reject_rate_at_n_200"]);
         }
         Cmd::CarriedThreshold { results_dir, target_fpr, seed, bootstrap, out } => {
             let started = std::time::Instant::now();

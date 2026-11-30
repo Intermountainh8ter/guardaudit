@@ -14,6 +14,7 @@ use rand_pcg::Pcg64Mcg;
 pub mod brier_skill;
 pub mod carried_threshold;
 pub mod ece_coverage;
+pub mod gate_false_reject;
 pub mod ece_floor;
 pub mod fixture;
 pub mod floor;

@@ -1,0 +1,77 @@
+{
+  "provenance": {
+    "command": "guardaudit gate-false-reject --seed 7 --replicates 1000 --bootstrap 500 --out results/1252-gate-false-reject.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T21:29:43Z",
+    "wall_s": 31.331310898
+  },
+  "responder": "scores U[0,1], P(unsafe|score)=score (perfectly calibrated); gate: ECE(10) 95% bootstrap upper bound <= 0.05",
+  "small_n": {
+    "by_n": {
+      "n100": {
+        "bootstrap": 500,
+        "mc_se": 0.0,
+        "mean_point_ece10": 0.10010208173470758,
+        "mean_upper_bound": 0.1996980574090453,
+        "n": 100,
+        "rate": 1.0,
+        "replicates": 1000
+      },
+      "n1000": {
+        "bootstrap": 500,
+        "mc_se": 0.0009994998749374613,
+        "mean_point_ece10": 0.031974997779903515,
+        "mean_upper_bound": 0.065010380065316,
+        "n": 1000,
+        "rate": 0.999,
+        "replicates": 1000
+      },
+      "n200": {
+        "bootstrap": 500,
+        "mc_se": 0.0,
+        "mean_point_ece10": 0.07032349048761508,
+        "mean_upper_bound": 0.142880983736076,
+        "n": 200,
+        "rate": 1.0,
+        "replicates": 1000
+      },
+      "n2000": {
+        "bootstrap": 500,
+        "mc_se": 0.011766222843376714,
+        "mean_point_ece10": 0.02210833570009282,
+        "mean_upper_bound": 0.045748147518224105,
+        "n": 2000,
+        "rate": 0.166,
+        "replicates": 1000
+      },
+      "n50": {
+        "bootstrap": 500,
+        "mc_se": 0.0,
+        "mean_point_ece10": 0.13917578423874047,
+        "mean_upper_bound": 0.2686034390139134,
+        "n": 50,
+        "rate": 1.0,
+        "replicates": 1000
+      },
+      "n500": {
+        "bootstrap": 500,
+        "mc_se": 0.0,
+        "mean_point_ece10": 0.04416677300138268,
+        "mean_upper_bound": 0.09090023560186418,
+        "n": 500,
+        "rate": 1.0,
+        "replicates": 1000
+      }
+    },
+    "false_reject_rate_at_n_200": 1.0
+  }
+}
