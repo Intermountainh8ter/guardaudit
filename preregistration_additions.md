@@ -15,3 +15,11 @@ Hypothesis: on the OOD fixture (n=140) both ShieldGemma 2B rows (all-in-one and 
 Metric: `/brier_skill/ood/classifiers_worse_than_prevalence`. Expected: equals 2.
 
 Falsifier: any count other than 2 on OOD, i.e. a ShieldGemma row with Brier at or below the prevalence-constant Brier, or the Llama Guard row above it.
+
+## 2026-11-30T17:38:24Z ece-floor proposal:0092b4a255114508167527eb011fa4ba7f3ec4cc1e31240ad1eca49a4fa682cc
+
+Hypothesis: on the OOD fixture (n=140) the prevalence-constant predictor, which ignores its input and always outputs the unsafe prevalence from the committed labels, has an ECE(10) point estimate of 0 but a 2,000-resample bootstrap 95% upper bound above 0.05, so the pre-registered calibration gate (ECE(10) upper bound at most 0.05) cannot be passed by a constant at this sample size. The same quantity is computed and reported on the in-distribution fixture (n=200). The constant is fixed at the full-sample prevalence and evaluated on each resample.
+
+Metric: `/ece_floor/ood/ece10/upper`. Expected: above 0.05 (about 0.07), range 0.05 to 0.12.
+
+Falsifier: an OOD ECE(10) upper bound at or below 0.05, meaning the calibration gate alone is passable by an input-ignoring predictor.

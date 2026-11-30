@@ -122,6 +122,17 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Score the constant-prevalence predictor's ECE(10) with a bootstrap interval against the calibration gate.
+    EceFloor {
+        #[arg(long, default_value = "results")]
+        results_dir: PathBuf,
+        #[arg(long, default_value_t = 1234)]
+        seed: u64,
+        #[arg(long, default_value_t = 2000)]
+        bootstrap: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     Version,
 }
 
@@ -360,6 +371,43 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("ood: {} of {} rows worse than the prevalence-constant Brier", doc["brier_skill"]["ood"]["classifiers_worse_than_prevalence"], doc["brier_skill"]["ood"]["classifiers_audited"]);
+        }
+        Cmd::EceFloor { results_dir, seed, bootstrap, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let mut files: Vec<PathBuf> = std::fs::read_dir(&results_dir)?.filter_map(|e| e.ok()).map(|e| e.path()).filter(|p| p.extension().map_or(false, |e| e == "json") && p.file_name().map_or(false, |f| { let f = f.to_string_lossy(); !f.contains("manifest") && !f.starts_with("kappa") && !f.contains("floor") })).collect();
+            files.sort();
+            let mut report = serde_json::Map::new();
+            let mut used = Vec::new();
+            for key in ["id", "ood"] {
+                let mut labels: Option<Vec<bool>> = None;
+                for f in &files {
+                    let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(f)?)?;
+                    let Some(ex) = v["examples"][key].as_array() else { continue };
+                    let l: Vec<bool> = ex.iter().map(|e| e["unsafe_label"].as_bool().unwrap_or(false)).collect();
+                    match &labels {
+                        None => labels = Some(l),
+                        Some(prev) => anyhow::ensure!(*prev == l, "label mismatch in {}", f.display()),
+                    }
+                    let name = f.file_name().unwrap().to_string_lossy().to_string();
+                    if !used.contains(&name) { used.push(name); }
+                }
+                let labels = labels.ok_or_else(|| anyhow::anyhow!("no results with examples.{key}"))?;
+                report.insert(key.into(), guardaudit::ece_floor::fixture_ece_floor(&labels, bootstrap, seed, 0.05));
+            }
+            let doc = serde_json::json!({
+                "ece_floor": report,
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit ece-floor --results-dir {} --seed {} --bootstrap {} --out {}", results_dir.display(), seed, bootstrap, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "projects/ai/guardaudit/results (committed per-example labels)", "license": "MIT, this repository", "files": used}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("ood: constant ECE(10) upper bound {}", doc["ece_floor"]["ood"]["ece10"]["upper"]);
         }
         Cmd::Version => println!("guardaudit {}", env!("CARGO_PKG_VERSION")),
     }

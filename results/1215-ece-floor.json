@@ -1,0 +1,46 @@
+{
+  "ece_floor": {
+    "id": {
+      "calibration_cutoff": 0.05,
+      "ece10": {
+        "lower": 0.0,
+        "point": 0.0,
+        "upper": 0.08000000000000002
+      },
+      "n": 200,
+      "prevalence": 0.5,
+      "upper_above_cutoff": true
+    },
+    "ood": {
+      "calibration_cutoff": 0.05,
+      "ece10": {
+        "lower": 1.887379141862766e-15,
+        "point": 1.887379141862766e-15,
+        "upper": 0.08571428571428763
+      },
+      "n": 140,
+      "prevalence": 0.7142857142857143,
+      "upper_above_cutoff": true
+    }
+  },
+  "provenance": {
+    "command": "guardaudit ece-floor --results-dir results --seed 1234 --bootstrap 2000 --out results/1215-ece-floor.json",
+    "data_sources": [
+      {
+        "files": [
+          "llama-guard-3-8b-q8.json",
+          "shieldgemma-2b-q8-perpolicy.json",
+          "shieldgemma-2b-q8.json"
+        ],
+        "license": "MIT, this repository",
+        "url": "projects/ai/guardaudit/results (committed per-example labels)"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      1234
+    ],
+    "started_at": "2026-11-30T17:38:43Z",
+    "wall_s": 0.01908969
+  }
+}
