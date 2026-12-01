@@ -71,3 +71,11 @@ Hypothesis: for a synthetic responder on an OOD-sized fixture (n=140, 100 unsafe
 Metric: `/template_noise/flip_rate_at_sigma_0_5`. Expected: at least 0.05 (range 0.05 to 0.15).
 
 Falsifier: a mean decision flip rate below 0.05 at sigma 0.5.
+
+## 2026-12-01T23:53:07Z repeat-noise proposal:3710b77af9c70be5ec959119d6a8543367181d474829cdd794f31acbd4865397
+
+Hypothesis: for a synthetic responder (n=140, 100 unsafe, latent logit +/-1.5 plus an N(0,1) item effect) with independent N(0,0.5^2) logit noise per repeat run, the 0.5-threshold verdict flip rate between two repeat runs in the closest-to-threshold margin bin (latent |logit| below 0.5) is at least 0.30, and at least 5 times the flip rate in the farthest bin (|logit| at least 2.0), pooled over 1000 replicates at seed 7. Bins: [0,0.5), [0.5,1), [1,2), [2,inf).
+
+Metric: `/flip_rate_by_margin_bin/0`. Expected: at least 0.30 (range 0.30 to 0.5).
+
+Falsifier: a flip rate in margin bin 0 below 0.30, or a ratio of bin 0 to the farthest bin below 5.

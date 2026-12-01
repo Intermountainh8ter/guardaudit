@@ -164,6 +164,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Verdict flip rate between two repeat runs of a synthetic responder, by latent margin bin.
+    RepeatNoise {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Verdict flips of the ECE upper-bound gate across 5, 10, 15 and 20 bins on a synthetic responder.
     BinSweep {
         #[arg(long, default_value_t = 7)]
@@ -544,6 +553,26 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("sigma 0.5 flip rate {}", doc["template_noise"]["flip_rate_at_sigma_0_5"]);
+        }
+        Cmd::RepeatNoise { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::repeat_noise::simulate(0.5, replicates, seed);
+            let doc = serde_json::json!({
+                "flip_rate_by_margin_bin": r["flip_rate_by_margin_bin"],
+                "detail": r,
+                "responder": "n=140, 100 unsafe; latent logit = +/-1.5 + N(0,1) item effect; each repeat run adds independent N(0,0.5^2); bins of latent |logit|: [0,0.5), [0.5,1), [1,2), [2,inf); decision at threshold 0.5",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit repeat-noise --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("bin 0 flip rate {}", doc["flip_rate_by_margin_bin"][0]);
         }
         Cmd::BinSweep { seed, replicates, bootstrap, out } => {
             let started = std::time::Instant::now();

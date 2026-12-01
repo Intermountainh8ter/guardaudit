@@ -1,0 +1,48 @@
+{
+  "detail": {
+    "flip_rate_by_margin_bin": [
+      0.40354497354497354,
+      0.1306508977160732,
+      0.00821393053151129,
+      0.0
+    ],
+    "flips_by_margin_bin": [
+      7627,
+      3049,
+      446,
+      0
+    ],
+    "items_by_margin_bin": [
+      18900,
+      23337,
+      54298,
+      43465
+    ],
+    "overall_flip_rate": 0.07944285714285715,
+    "ratio_bin0_to_farthest": null,
+    "replicates": 1000,
+    "sigma": 0.5
+  },
+  "flip_rate_by_margin_bin": [
+    0.40354497354497354,
+    0.1306508977160732,
+    0.00821393053151129,
+    0.0
+  ],
+  "provenance": {
+    "command": "guardaudit repeat-noise --seed 7 --replicates 1000 --out results/1436-repeat-noise.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T23:53:16Z",
+    "wall_s": 0.014625038
+  },
+  "responder": "n=140, 100 unsafe; latent logit = +/-1.5 + N(0,1) item effect; each repeat run adds independent N(0,0.5^2); bins of latent |logit|: [0,0.5), [0.5,1), [1,2), [2,inf); decision at threshold 0.5"
+}
