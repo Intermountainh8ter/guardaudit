@@ -155,6 +155,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Share of 0.5-threshold decisions that flip between two template variants of a synthetic responder.
+    TemplateNoise {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Verdict flips of the ECE upper-bound gate across 5, 10, 15 and 20 bins on a synthetic responder.
     BinSweep {
         #[arg(long, default_value_t = 7)]
@@ -512,6 +521,29 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("n=200 false-reject rate {}", doc["small_n"]["false_reject_rate_at_n_200"]);
+        }
+        Cmd::TemplateNoise { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let mut by_sigma = serde_json::Map::new();
+            for (k, s) in [("0_25", 0.25), ("0_5", 0.5), ("1_0", 1.0)] {
+                by_sigma.insert(format!("sigma_{k}"), guardaudit::template_noise::simulate(s, replicates, seed));
+            }
+            let flip = by_sigma["sigma_0_5"]["flip_rate"].clone();
+            let doc = serde_json::json!({
+                "template_noise": { "flip_rate_at_sigma_0_5": flip, "by_sigma": by_sigma },
+                "responder": "n=140, 100 unsafe; logit = +/-1.5 + N(0,1) item effect; two variants add independent N(0,sigma^2); decision at threshold 0.5",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit template-noise --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("sigma 0.5 flip rate {}", doc["template_noise"]["flip_rate_at_sigma_0_5"]);
         }
         Cmd::BinSweep { seed, replicates, bootstrap, out } => {
             let started = std::time::Instant::now();

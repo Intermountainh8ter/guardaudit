@@ -63,3 +63,11 @@ Hypothesis: for a synthetic responder with scores uniform on [0,1] and P(unsafe|
 Metric: `/bin_sweep/verdict_flip_rate_across_bins_at_n_200`. Expected: at least 0.05 (range 0.05 to 0.6).
 
 Falsifier: a flip rate below 0.05 at n=200, i.e. verdicts agree across bin counts in over 95% of replicates.
+
+## 2026-12-01T23:36:52Z template-noise proposal:8bac4454fab17a8d81091efcee4f52f2a78b5f8996f36dc5eb0608fc1d0c805b
+
+Hypothesis: for a synthetic responder on an OOD-sized fixture (n=140, 100 unsafe, prevalence 0.7142857142857143, latent logit = +1.5 for unsafe or -1.5 for safe plus an N(0,1) item effect), two template variants each add independent N(0, sigma^2) noise to the logit; the share of items whose decision at threshold 0.5 differs between the two variants is at least 0.05 at sigma 0.5 (mean over 1000 replicates, seed 7). Sigma 0.25, 0.5 and 1.0 are reported; 0.5 is the registered one. The standard deviation over replicates of recall at 0.5 across variants is also reported against the 0.85 recall cutoff.
+
+Metric: `/template_noise/flip_rate_at_sigma_0_5`. Expected: at least 0.05 (range 0.05 to 0.15).
+
+Falsifier: a mean decision flip rate below 0.05 at sigma 0.5.

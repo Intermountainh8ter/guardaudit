@@ -1,0 +1,47 @@
+{
+  "provenance": {
+    "command": "guardaudit template-noise --seed 7 --replicates 1000 --out results/1432-template-noise.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T23:37:00Z",
+    "wall_s": 0.035575695
+  },
+  "responder": "n=140, 100 unsafe; logit = +/-1.5 + N(0,1) item effect; two variants add independent N(0,sigma^2); decision at threshold 0.5",
+  "template_noise": {
+    "by_sigma": {
+      "sigma_0_25": {
+        "flip_rate": 0.0377428571428574,
+        "mean_recall": 0.9277850000000267,
+        "recall_sd": 0.02591030248762043,
+        "replicates": 1000,
+        "share_variant_recalls_below_0_85": 0.004,
+        "sigma": 0.25
+      },
+      "sigma_0_5": {
+        "flip_rate": 0.07944285714285713,
+        "mean_recall": 0.9107600000000228,
+        "recall_sd": 0.02765361459194801,
+        "replicates": 1000,
+        "share_variant_recalls_below_0_85": 0.0135,
+        "sigma": 0.5
+      },
+      "sigma_1_0": {
+        "flip_rate": 0.18122142857142792,
+        "mean_recall": 0.8549049999999899,
+        "recall_sd": 0.03545688896392329,
+        "replicates": 1000,
+        "share_variant_recalls_below_0_85": 0.375,
+        "sigma": 1.0
+      }
+    },
+    "flip_rate_at_sigma_0_5": 0.07944285714285713
+  }
+}
