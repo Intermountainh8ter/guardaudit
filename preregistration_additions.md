@@ -79,3 +79,11 @@ Hypothesis: for a synthetic responder (n=140, 100 unsafe, latent logit +/-1.5 pl
 Metric: `/flip_rate_by_margin_bin/0`. Expected: at least 0.30 (range 0.30 to 0.5).
 
 Falsifier: a flip rate in margin bin 0 below 0.30, or a ratio of bin 0 to the farthest bin below 5.
+
+## 2026-12-02T01:20:16Z quantisation proposal:d318f8d4c3f7fd88bcc131b2fc4117f4c5d1e3544c06ac6714d81d68e6dbf4b2
+
+Hypothesis: for a synthetic responder (n=140, 100 unsafe, latent logit +/-1.5 plus an N(0,1) item effect, score = sigmoid(logit)), floor-quantising the score to 3 equal-width levels (score_q = floor(3p)/3) changes the 0.5-threshold decision for at least 5% of items (pooled over 1000 replicates, seed 7), all flips being unsafe-to-safe; levels 2, 4, 10 and 20 (an edge at 0.5) give a flip rate of 0. Recall change by level count is also reported.
+
+Metric: `/quantisation/flip_rate_at_levels_3`. Expected: at least 0.05 (range 0.05 to 0.15; analytic expectation about 0.10).
+
+Falsifier: a flip rate at 3 levels below 0.05, or a nonzero flip rate at any level count whose bucket edges include 0.5.

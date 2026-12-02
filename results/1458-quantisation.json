@@ -1,0 +1,63 @@
+{
+  "provenance": {
+    "command": "guardaudit quantisation --seed 7 --replicates 1000 --out results/1458-quantisation.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T01:20:26Z",
+    "wall_s": 0.011373818
+  },
+  "quantisation": {
+    "flip_rate_at_levels_10": 0.0,
+    "flip_rate_at_levels_2": 0.0,
+    "flip_rate_at_levels_20": 0.0,
+    "flip_rate_at_levels_3": 0.11732142857142858,
+    "flip_rate_at_levels_4": 0.0,
+    "flip_rate_by_levels": [
+      0.0,
+      0.11732142857142858,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "flips_by_levels": [
+      0,
+      16425,
+      0,
+      0,
+      0
+    ],
+    "item_draws": 140000,
+    "levels": [
+      2,
+      3,
+      4,
+      10,
+      20
+    ],
+    "recall_change_by_levels": [
+      0.0,
+      -0.14239000000000002,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "recall_unquantised": 0.93366,
+    "replicates": 1000,
+    "safe_to_unsafe_flips_by_levels": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "responder": "n=140, 100 unsafe; latent logit = +/-1.5 + N(0,1) item effect; score = sigmoid(logit); score_q = floor(L*score)/L; decision at threshold 0.5"
+}

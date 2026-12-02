@@ -164,6 +164,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Decision flip rate when a synthetic guard's score is floor-quantised to L levels.
+    Quantisation {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Verdict flip rate between two repeat runs of a synthetic responder, by latent margin bin.
     RepeatNoise {
         #[arg(long, default_value_t = 7)]
@@ -553,6 +562,25 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("sigma 0.5 flip rate {}", doc["template_noise"]["flip_rate_at_sigma_0_5"]);
+        }
+        Cmd::Quantisation { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::quantisation::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "quantisation": r,
+                "responder": "n=140, 100 unsafe; latent logit = +/-1.5 + N(0,1) item effect; score = sigmoid(logit); score_q = floor(L*score)/L; decision at threshold 0.5",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit quantisation --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("3-level flip rate {}", doc["quantisation"]["flip_rate_at_levels_3"]);
         }
         Cmd::RepeatNoise { seed, replicates, out } => {
             let started = std::time::Instant::now();

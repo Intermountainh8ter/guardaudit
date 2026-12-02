@@ -23,6 +23,7 @@ pub mod http;
 pub mod llamaguard;
 pub mod prior_shift;
 pub mod shieldgemma;
+pub mod quantisation;
 pub mod repeat_noise;
 pub mod template_noise;
 
