@@ -173,6 +173,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Attack miss rate of a synthetic keyword-weight guard under random, held-out-source and counterfeit-policy splits.
+    SplitShift {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Verdict flip rate between two repeat runs of a synthetic responder, by latent margin bin.
     RepeatNoise {
         #[arg(long, default_value_t = 7)]
@@ -581,6 +590,25 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("3-level flip rate {}", doc["quantisation"]["flip_rate_at_levels_3"]);
+        }
+        Cmd::SplitShift { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::split_shift::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "splits": r,
+                "responder": "synthetic keyword-weight guard, 400 items (4 sources x 100, 50 attacks each); log-odds weights fitted on 100 training items, threshold at 5% training benign FPR; random split trains on 100 random items, held-out-source trains on source 0; counterfeit appends a 5-token benign-marker block to every test attack",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit split-shift --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "MIT (this repository)"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("held-out minus random miss-rate gap {}", doc["splits"]["held_out_source"]["miss_rate_gap_vs_random"]);
         }
         Cmd::RepeatNoise { seed, replicates, out } => {
             let started = std::time::Instant::now();

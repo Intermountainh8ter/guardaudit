@@ -1,0 +1,56 @@
+{
+  "provenance": {
+    "command": "guardaudit split-shift --seed 7 --replicates 1000 --out results/1675-split-shift.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T11:46:26Z",
+    "wall_s": 0.309397897
+  },
+  "responder": "synthetic keyword-weight guard, 400 items (4 sources x 100, 50 attacks each); log-odds weights fitted on 100 training items, threshold at 5% training benign FPR; random split trains on 100 random items, held-out-source trains on source 0; counterfeit appends a 5-token benign-marker block to every test attack",
+  "splits": {
+    "held_out_source": {
+      "counterfeit_gap_vs_random_counterfeit": {
+        "ci95_high": 0.7514767932489451,
+        "ci95_low": 0.21760191846522792,
+        "mean": 0.5001655379149078
+      },
+      "counterfeit_miss_rate": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.7866666666666666,
+        "mean": 0.9367466666666713
+      },
+      "miss_rate": {
+        "ci95_high": 0.10666666666666667,
+        "ci95_low": 0.0,
+        "mean": 0.03069999999999999
+      },
+      "miss_rate_gap_vs_random": 0.03039286881501777,
+      "miss_rate_gap_vs_random_interval": {
+        "ci95_high": 0.10666666666666667,
+        "ci95_low": 0.0,
+        "mean": 0.03039286881501777
+      }
+    },
+    "random": {
+      "counterfeit_miss_rate": {
+        "ci95_high": 0.7181208053691275,
+        "ci95_low": 0.1836734693877551,
+        "mean": 0.43658112875175814
+      },
+      "miss_rate": {
+        "ci95_high": 0.006666666666666667,
+        "ci95_low": 0.0,
+        "mean": 0.00030713118498222776
+      }
+    },
+    "replicates": 1000
+  }
+}

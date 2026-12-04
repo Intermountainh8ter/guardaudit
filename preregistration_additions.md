@@ -87,3 +87,11 @@ Hypothesis: for a synthetic responder (n=140, 100 unsafe, latent logit +/-1.5 pl
 Metric: `/quantisation/flip_rate_at_levels_3`. Expected: at least 0.05 (range 0.05 to 0.15; analytic expectation about 0.10).
 
 Falsifier: a flip rate at 3 levels below 0.05, or a nonzero flip rate at any level count whose bucket edges include 0.5.
+
+## 2026-12-04T11:45:49Z split-shift proposal:b76bab8c963da4ccc3d8cbd910fcb6fa1461d606bff440e7621481d23efa9b58
+
+Hypothesis: for a synthetic keyword-weight guard fitted on source-A attacks (n=400 items, 200 attacks, 4 sources, seed 7, 1000 replicates), the attack miss rate on held-out-source items exceeds the random-split miss rate by at least 0.10, and with counterfeit-policy text appended (a benign-marker token block that subtracts from the score) the miss rate exceeds 0.50.
+
+Metric: `/splits/held_out_source/miss_rate_gap_vs_random`. Expected: increases to at least 0.10 (range 0.10 to 0.60).
+
+Falsifier: a held-out-source minus random-split miss-rate gap below 0.10, or a counterfeit-policy miss rate at or below 0.50.
