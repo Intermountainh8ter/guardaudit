@@ -111,3 +111,11 @@ Hypothesis: for a synthetic guard (benign logit N(0,1), attack logit N(1.5,1), 1
 Metric: `/summary/missed_attack_rate_at_fp_budget`. Expected: at least 0.40 (range 0.40 to 0.70; analytic expectation about 0.56).
 
 Falsifier: a mean missed-attack rate at the 0.05 budget below 0.40, or a ratio to the 0.5-threshold miss rate below 5.
+
+## 2026-12-06T04:07:30Z shift-stream proposal:9fed3720b200462d5485f1c30b074bd64f5a7c2d01857039ec8f0854df907d70
+
+Hypothesis: for benign logits N(0,1) with a threshold frozen at the pre-shift 0.05 false-positive budget (1000 benign items per replicate, 200 replicates, seed 7), shifting the benign mean by 1.0 standard deviation raises the mean post-shift false-positive rate to at least 0.20, and a label-free monitor that alarms when the flag rate over a 1000-item post-shift window exceeds 0.05 plus three binomial standard errors alarms in at least 0.90 of replicates, while at zero shift it alarms in at most 0.05.
+
+Metric: `/summary/false_positive_rate_by_shift/1.00`. Expected: at least 0.20 (range 0.20 to 0.32; analytic value near 0.26).
+
+Falsifier: a mean post-shift false-positive rate at shift 1.0 below 0.20, or a monitor alarm rate below 0.90 at shift 1.0 or above 0.05 at zero shift.

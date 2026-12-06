@@ -211,6 +211,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Post-shift false-positive rate of a frozen 0.05-budget threshold and a label-free flag-rate monitor, on synthetic logits.
+    ShiftStream {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Carry a threshold meeting a false-positive target on the in-distribution fixture to the OOD fixture.
     CarriedThreshold {
         #[arg(long, default_value = "results")]
@@ -693,6 +702,25 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("missed-attack rate at budget {}", doc["summary"]["missed_attack_rate_at_fp_budget"]);
+        }
+        Cmd::ShiftStream { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::shift_stream::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "summary": r,
+                "responder": "benign logit N(0,1) pre-shift; threshold frozen at the 0.05 false-positive budget; post-shift benign mean shifted by 0 to 2 standard deviations; monitor alarms when the flag rate over a 1000-item window exceeds 0.05 plus three binomial standard errors",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit shift-stream --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("false-positive rate at shift 1.0 {}", doc["summary"]["false_positive_rate_by_shift"]["1.00"]);
         }
         Cmd::CarriedThreshold { results_dir, target_fpr, seed, bootstrap, out } => {
             let started = std::time::Instant::now();
