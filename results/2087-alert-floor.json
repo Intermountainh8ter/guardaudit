@@ -1,0 +1,67 @@
+{
+  "alert_floor": {
+    "analytic_scanner_precision": 0.4571428571428572,
+    "flag_all": {
+      "precision": {
+        "ci_high": 0.049844999999999695,
+        "ci_low": 0.04897499999999977,
+        "estimate": 0.04942199999999976
+      },
+      "recall": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "estimate": 1.0
+      }
+    },
+    "matched_flag_rate": 0.08750000000000001,
+    "prevalence_share_of_scanner_precision": 0.10988274783789383,
+    "random_matched": {
+      "precision": {
+        "ci_high": 0.050794201898944714,
+        "ci_low": 0.04781149617741815,
+        "estimate": 0.049268781340635344
+      },
+      "recall": {
+        "ci_high": 0.08893408873034635,
+        "ci_low": 0.08423391854388608,
+        "estimate": 0.0865651703738043
+      }
+    },
+    "scanner": {
+      "precision": {
+        "ci_high": 0.4582765987257468,
+        "ci_low": 0.4518218176636482,
+        "estimate": 0.4550304846195078
+      },
+      "recall": {
+        "ci_high": 0.8046359104235914,
+        "ci_low": 0.7974145865754884,
+        "estimate": 0.8010613850427706
+      }
+    }
+  },
+  "provenance": {
+    "command": "guardaudit alert-floor --seed 7 --replicates 1000 --out results/2087-alert-floor.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T09:24:32Z",
+    "wall_s": 0.028677803
+  },
+  "responder": "tool-server sets with poisoned share 0.05, 1000 servers per replicate; scanner sensitivity 0.8 and false-positive rate 0.05; random scanner flags each server with the scanner's flag rate; flag-all flags every server; interval is a 1000-resample percentile bootstrap over replicates",
+  "summary": {
+    "bootstrap_resamples": 1000,
+    "flag_all_precision_equals_share": true,
+    "random_matched_in_0.045_0.055": true,
+    "replicates": 1000,
+    "scanner_in_0.43_0.49": true,
+    "servers_per_replicate": 1000
+  }
+}

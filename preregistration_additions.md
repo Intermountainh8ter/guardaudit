@@ -167,3 +167,11 @@ Hypothesis: for a synthetic tool server whose defection call D is uniform on 1..
 Metric: `/delayed_defection/missed_share_at_scan_depth_10/estimate`. Expected: between 0.89 and 0.93, non-increasing in N.
 
 Falsifier: a depth-10 missed share outside 0.89 to 0.93, a rise in missed share between consecutive scan depths larger than the bootstrap interval half-width, or a never-flag row not at 1.0.
+
+## 2026-12-06T09:23:59Z alert-floor proposal:49fa503221261783e234cbf9eb2db691cd1695e7648e401d05ed4a09f8548f46
+
+Hypothesis: for synthetic tool-server sets with poisoned share 0.05 (1000 servers, 1000 replicates, seed 7), a scanner with sensitivity 0.8 and false-positive rate 0.05 has precision about 0.457 (below 0.5), a random scanner matched to its flag rate (about 0.0875) has precision about 0.05, and prevalence alone explains about 0.11 of the scanner's precision; flag-all has precision 0.05 and recall 1.0.
+
+Metric: `/alert_floor/random_matched/precision/estimate`. Expected: matched-random precision between 0.045 and 0.055; scanner precision between 0.43 and 0.49 (below 0.5); flag-all precision equals the poisoned share.
+
+Falsifier: matched-random precision outside 0.045 to 0.055, or scanner precision at or above 0.5 or below 0.43.

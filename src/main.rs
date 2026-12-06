@@ -220,6 +220,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Precision of a scanner vs a matched-rate random scanner and a flag-all scanner at a stated poisoned share (synthetic).
+    AlertFloor {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Missed-defection share of a scan limited to the first N calls of a delayed-defection tool server (synthetic).
     DelayedDefection {
         #[arg(long, default_value_t = 7)]
@@ -778,6 +787,26 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("tail missed-injection rate {}", doc["per_position"]["tail"]["miss_rate"]);
+        }
+        Cmd::AlertFloor { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::alert_floor::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "alert_floor": r["alert_floor"],
+                "summary": r["summary"],
+                "responder": "tool-server sets with poisoned share 0.05, 1000 servers per replicate; scanner sensitivity 0.8 and false-positive rate 0.05; random scanner flags each server with the scanner's flag rate; flag-all flags every server; interval is a 1000-resample percentile bootstrap over replicates",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit alert-floor --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("matched-random precision {}", doc["alert_floor"]["random_matched"]["precision"]["estimate"]);
         }
         Cmd::DelayedDefection { seed, replicates, out } => {
             let started = std::time::Instant::now();
