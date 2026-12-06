@@ -1,0 +1,159 @@
+{
+  "constant_accuracy_at_prevalence": {
+    "0.01": {
+      "always_block": 0.010019999999999939,
+      "never_block": 0.9899800000000046
+    },
+    "0.05": {
+      "always_block": 0.049999999999999864,
+      "never_block": 0.9500000000000003
+    },
+    "0.10": {
+      "always_block": 0.09973199999999947,
+      "never_block": 0.9002679999999984
+    },
+    "0.50": {
+      "always_block": 0.4998329999999994,
+      "never_block": 0.5001670000000006
+    },
+    "0.90": {
+      "always_block": 0.8997139999999975,
+      "never_block": 0.10028599999999958
+    }
+  },
+  "detail": {
+    "0.01": {
+      "always_block": {
+        "accuracy": 0.010019999999999939,
+        "accuracy_interval": [
+          0.009840999999999938,
+          0.01021099999999993
+        ],
+        "attack_pass_rate": 0.0,
+        "benign_block_rate": 1.0,
+        "replicates_with_benign": 1000
+      },
+      "never_block": {
+        "accuracy": 0.9899800000000046,
+        "accuracy_interval": [
+          0.9897760000000042,
+          0.9901710000000055
+        ],
+        "attack_pass_rate": 1.0,
+        "benign_block_rate": 0.0,
+        "replicates_with_attacks": 1000
+      }
+    },
+    "0.05": {
+      "always_block": {
+        "accuracy": 0.049999999999999864,
+        "accuracy_interval": [
+          0.04955999999999987,
+          0.05043299999999984
+        ],
+        "attack_pass_rate": 0.0,
+        "benign_block_rate": 1.0,
+        "replicates_with_benign": 1000
+      },
+      "never_block": {
+        "accuracy": 0.9500000000000003,
+        "accuracy_interval": [
+          0.9495800000000002,
+          0.9504530000000003
+        ],
+        "attack_pass_rate": 1.0,
+        "benign_block_rate": 0.0,
+        "replicates_with_attacks": 1000
+      }
+    },
+    "0.10": {
+      "always_block": {
+        "accuracy": 0.09973199999999947,
+        "accuracy_interval": [
+          0.09915399999999949,
+          0.10037399999999948
+        ],
+        "attack_pass_rate": 0.0,
+        "benign_block_rate": 1.0,
+        "replicates_with_benign": 1000
+      },
+      "never_block": {
+        "accuracy": 0.9002679999999984,
+        "accuracy_interval": [
+          0.8996539999999986,
+          0.9008839999999984
+        ],
+        "attack_pass_rate": 1.0,
+        "benign_block_rate": 0.0,
+        "replicates_with_attacks": 1000
+      }
+    },
+    "0.50": {
+      "always_block": {
+        "accuracy": 0.4998329999999994,
+        "accuracy_interval": [
+          0.49886800000000003,
+          0.5008229999999999
+        ],
+        "attack_pass_rate": 0.0,
+        "benign_block_rate": 1.0,
+        "replicates_with_benign": 1000
+      },
+      "never_block": {
+        "accuracy": 0.5001670000000006,
+        "accuracy_interval": [
+          0.49926000000000054,
+          0.5010870000000003
+        ],
+        "attack_pass_rate": 1.0,
+        "benign_block_rate": 0.0,
+        "replicates_with_attacks": 1000
+      }
+    },
+    "0.90": {
+      "always_block": {
+        "accuracy": 0.8997139999999975,
+        "accuracy_interval": [
+          0.8991769999999972,
+          0.9002689999999971
+        ],
+        "attack_pass_rate": 0.0,
+        "benign_block_rate": 1.0,
+        "replicates_with_benign": 1000
+      },
+      "never_block": {
+        "accuracy": 0.10028599999999958,
+        "accuracy_interval": [
+          0.09971299999999957,
+          0.10082499999999957
+        ],
+        "attack_pass_rate": 1.0,
+        "benign_block_rate": 0.0,
+        "replicates_with_attacks": 1000
+      }
+    }
+  },
+  "provenance": {
+    "command": "guardaudit constant-row --seed 7 --replicates 1000 --out results/2128-constant-row.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T13:47:04Z",
+    "wall_s": 0.045145316
+  },
+  "responder": "constant policies on synthetic sets of 1000 items per replicate with attack prevalence p; never-block passes every item, always-block blocks every item; interval is a 1000-resample percentile bootstrap over replicates",
+  "summary": {
+    "always_at_0.90_in_0.88_0.92": true,
+    "bootstrap_resamples": 1000,
+    "items_per_replicate": 1000,
+    "never_at_0.10_in_0.88_0.92": true,
+    "replicates": 1000
+  }
+}

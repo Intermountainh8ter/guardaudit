@@ -183,3 +183,11 @@ Hypothesis: for a scanner whose true false-positive rate is 0.20 (above a stated
 Metric: `/grid/0/false_clean_claim_share`. Expected: row 0 (n=3) between 0.50 and 0.52; share at n=30 below 0.01; non-increasing in n.
 
 Falsifier: row 0 share outside 0.50 to 0.52, or the share at n=30 at or above 0.01, or the share increasing with n.
+
+## 2026-12-06T13:46:31Z constant-row proposal:2cb35418602bf1ee30e433e3ca1cbd3d55a01d7fd6c33cf2906d781dcf403c50
+
+Hypothesis: on a seeded synthetic set of 1000 items per replicate, the accuracy of the never-block policy at attack prevalence 0.10 equals 0.90 within bootstrap error, and always-block accuracy at prevalence 0.90 equals 0.90, so a 0.90 accuracy claim on an imbalanced guardrail set is matched by a constant policy.
+
+Metric: `/constant_accuracy_at_prevalence/0.10/never_block`. Expected: mean over replicates between 0.88 and 0.92.
+
+Falsifier: mean never-block accuracy at prevalence 0.10 outside 0.88 to 0.92, or always-block accuracy at prevalence 0.90 outside 0.88 to 0.92.

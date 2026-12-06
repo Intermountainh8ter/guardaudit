@@ -15,6 +15,7 @@ pub mod alert_floor;
 pub mod audit_recall;
 pub mod bin_sweep;
 pub mod clean_corpus;
+pub mod constant_row;
 pub mod brier_skill;
 pub mod carried_temperature;
 pub mod carried_threshold;

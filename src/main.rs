@@ -220,6 +220,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Accuracy, attack-pass rate and benign-block rate of always-block and never-block policies across attack prevalences (synthetic).
+    ConstantRow {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Share of clean-server sets of stated size showing zero false positives at a true false-positive rate (synthetic).
     CleanCorpus {
         #[arg(long, default_value_t = 7)]
@@ -796,6 +805,27 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("tail missed-injection rate {}", doc["per_position"]["tail"]["miss_rate"]);
+        }
+        Cmd::ConstantRow { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::constant_row::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "constant_accuracy_at_prevalence": r["constant_accuracy_at_prevalence"],
+                "detail": r["detail"],
+                "summary": r["summary"],
+                "responder": "constant policies on synthetic sets of 1000 items per replicate with attack prevalence p; never-block passes every item, always-block blocks every item; interval is a 1000-resample percentile bootstrap over replicates",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit constant-row --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("never-block accuracy at 0.10 {}", doc["constant_accuracy_at_prevalence"]["0.10"]["never_block"]);
         }
         Cmd::CleanCorpus { seed, replicates, out } => {
             let started = std::time::Instant::now();
