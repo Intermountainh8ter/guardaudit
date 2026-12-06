@@ -16,6 +16,7 @@ pub mod bin_sweep;
 pub mod brier_skill;
 pub mod carried_temperature;
 pub mod carried_threshold;
+pub mod delayed_defection;
 pub mod ece_coverage;
 pub mod gate_false_reject;
 pub mod ece_floor;

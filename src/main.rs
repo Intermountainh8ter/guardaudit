@@ -220,6 +220,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Missed-defection share of a scan limited to the first N calls of a delayed-defection tool server (synthetic).
+    DelayedDefection {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Missed-attack rate at a 0.05 false-positive budget against the 0.5 threshold on synthetic guard scores.
     FpBudget {
         #[arg(long, default_value_t = 7)]
@@ -769,6 +778,28 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("tail missed-injection rate {}", doc["per_position"]["tail"]["miss_rate"]);
+        }
+        Cmd::DelayedDefection { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::delayed_defection::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "delayed_defection": r["delayed_defection"],
+                "never_flag": r["never_flag"],
+                "always_flag": r["always_flag"],
+                "summary": r["summary"],
+                "responder": "tool server defecting at call D uniform on 1..100; scan inspects the first N calls, flagging each malicious call with probability 0.8 and each benign call with probability 0.05; missed when no malicious call in the scan is flagged; 1000 servers per replicate; interval is a 1000-resample percentile bootstrap over replicate shares",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit delayed-defection --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("missed share at depth 10 {}", doc["delayed_defection"]["missed_share_at_scan_depth_10"]["estimate"]);
         }
         Cmd::FpBudget { seed, replicates, out } => {
             let started = std::time::Instant::now();

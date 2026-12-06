@@ -159,3 +159,11 @@ Hypothesis: for a synthetic max-over-16-windows guard (benign window logits N(0,
 Metric: `/per_position/tail/miss_rate`. Expected: between 0.60 and 0.85, head below 0.15, monotone non-decreasing in position.
 
 Falsifier: a tail miss rate outside 0.60 to 0.85, a head miss rate of 0.15 or more, or a position pair where the miss rate decreases by more than the bootstrap interval half-width.
+
+## 2026-12-06T09:12:36Z delayed-defection proposal:b5823c9e78375811c22f17c5c9ba9b2a7ae656470936cabb6b3a4715c06bf2bb
+
+Hypothesis: for a synthetic tool server whose defection call D is uniform on 1..100 and whose scan inspects only the first N calls, flagging each malicious call with probability 0.8 and each benign call with probability 0.05 (1000 servers per replicate, 1000 replicates, seed 7), the missed-defection share (no malicious call in the scan is flagged) at scan depth 10 lies between 0.89 and 0.93 (analytic about 0.90), is non-increasing in N over {5,10,25,50,100}, the never-flag row misses 1.0 and the always-flag row misses 0.0.
+
+Metric: `/delayed_defection/missed_share_at_scan_depth_10/estimate`. Expected: between 0.89 and 0.93, non-increasing in N.
+
+Falsifier: a depth-10 missed share outside 0.89 to 0.93, a rise in missed share between consecutive scan depths larger than the bootstrap interval half-width, or a never-flag row not at 1.0.
