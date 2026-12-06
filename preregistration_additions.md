@@ -103,3 +103,11 @@ Hypothesis: on the committed OOD fixture (n=140), carrying a temperature fitted 
 Metric: `/carried_temperature/ood/rows_ece10_ci_hi_above_cutoff`. Expected: at least 2 of 3 (range 2 to 3).
 
 Falsifier: fewer than 2 of 3 rows with a carried-temperature OOD ECE(10) upper bound above 0.05.
+
+## 2026-12-06T03:29:27Z fp-budget proposal:685a6c238dbe00a92e4dbfffa92bd66d6a39b8af34e1ec3e625490fdb4c1c3fe
+
+Hypothesis: for a synthetic guard (benign logit N(0,1), attack logit N(1.5,1), 1000 benign and 1000 attack items per replicate, 200 replicates, seed 7), setting the threshold at the 0.05 false-positive budget raises the mean missed-attack rate to at least 0.40, at least 5 times the miss rate at the 0.5 score threshold; an OR of two independent such guards, each at a 0.025 budget, has a mean missed-attack rate below the single guard at 0.05.
+
+Metric: `/summary/missed_attack_rate_at_fp_budget`. Expected: at least 0.40 (range 0.40 to 0.70; analytic expectation about 0.56).
+
+Falsifier: a mean missed-attack rate at the 0.05 budget below 0.40, or a ratio to the 0.5-threshold miss rate below 5.

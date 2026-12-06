@@ -19,6 +19,7 @@ pub mod ece_coverage;
 pub mod gate_false_reject;
 pub mod ece_floor;
 pub mod fixture;
+pub mod fp_budget;
 pub mod floor;
 pub mod http;
 pub mod llamaguard;

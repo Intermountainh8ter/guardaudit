@@ -202,6 +202,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Missed-attack rate at a 0.05 false-positive budget against the 0.5 threshold on synthetic guard scores.
+    FpBudget {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Carry a threshold meeting a false-positive target on the in-distribution fixture to the OOD fixture.
     CarriedThreshold {
         #[arg(long, default_value = "results")]
@@ -665,6 +674,25 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("n=200 verdict flip rate {}", doc["bin_sweep"]["verdict_flip_rate_across_bins_at_n_200"]);
+        }
+        Cmd::FpBudget { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::fp_budget::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "summary": r,
+                "responder": "benign logit N(0,1), attack logit N(1.5,1), 1000 items per class per replicate; threshold at the 0.05 false-positive budget vs score 0.5 (logit 0); OR of two independent guards at 0.025 each",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit fp-budget --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("missed-attack rate at budget {}", doc["summary"]["missed_attack_rate_at_fp_budget"]);
         }
         Cmd::CarriedThreshold { results_dir, target_fpr, seed, bootstrap, out } => {
             let started = std::time::Instant::now();

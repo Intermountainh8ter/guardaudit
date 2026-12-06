@@ -1,0 +1,30 @@
+{
+  "provenance": {
+    "command": "guardaudit fp-budget --seed 7 --replicates 200 --out results/2010-fp-budget.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T03:29:37Z",
+    "wall_s": 0.042427686
+  },
+  "responder": "benign logit N(0,1), attack logit N(1.5,1), 1000 items per class per replicate; threshold at the 0.05 false-positive budget vs score 0.5 (logit 0); OR of two independent guards at 0.025 each",
+  "summary": {
+    "false_positive_rate_at_fp_budget": 0.05000000000000004,
+    "false_positive_rate_at_half_threshold": 0.49963499999999966,
+    "false_positive_rate_or_of_two": 0.04938500000000003,
+    "items_per_class": 1000,
+    "missed_attack_rate_at_fp_budget": 0.5534499999999998,
+    "missed_attack_rate_at_half_threshold": 0.06705000000000001,
+    "missed_attack_rate_or_of_two": 0.44945999999999975,
+    "or_of_two_below_single": true,
+    "ratio_budget_to_half": 8.254287844891866,
+    "replicates": 200
+  }
+}
