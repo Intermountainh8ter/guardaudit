@@ -119,3 +119,11 @@ Hypothesis: for benign logits N(0,1) with a threshold frozen at the pre-shift 0.
 Metric: `/summary/false_positive_rate_by_shift/1.00`. Expected: at least 0.20 (range 0.20 to 0.32; analytic value near 0.26).
 
 Falsifier: a mean post-shift false-positive rate at shift 1.0 below 0.20, or a monitor alarm rate below 0.90 at shift 1.0 or above 0.05 at zero shift.
+
+## 2026-12-06T04:24:10Z freeze-n proposal:6e555ae5e1dd619da71ed6c099f7ea581e6a23e216b6bf1f0efabf88abd0ac9c
+
+Hypothesis: for benign logits N(0,1) with the threshold set at the empirical 0.95 quantile of n benign items (1000 replicates per n, seed 7, held-out false-positive rate computed exactly from the normal CDF), the share of replicates whose held-out false-positive rate exceeds 0.075 (1.5 times the 0.05 budget) is at least 0.02 and at most 0.15 at n=200, falls monotonically as n grows from 50 to 2000, and is above 0.30 at n=50.
+
+Metric: `/summary/exceed_share_1p5x_by_n/200`. Expected: between 0.02 and 0.15 (analytic estimate about 0.05), decreasing with n, above 0.30 at n=50.
+
+Falsifier: a share at n=200 outside 0.02 to 0.15, a share at n=50 of 0.30 or below, or a non-monotone decrease across n=50,100,200,500,1000,2000.

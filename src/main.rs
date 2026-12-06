@@ -220,6 +220,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Share of replicates whose held-out false-positive rate exceeds the budget when a threshold is frozen on n synthetic benign logits.
+    FreezeN {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Carry a threshold meeting a false-positive target on the in-distribution fixture to the OOD fixture.
     CarriedThreshold {
         #[arg(long, default_value = "results")]
@@ -721,6 +730,25 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("false-positive rate at shift 1.0 {}", doc["summary"]["false_positive_rate_by_shift"]["1.00"]);
+        }
+        Cmd::FreezeN { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::freeze_n::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "summary": r,
+                "responder": "benign logit N(0,1); threshold at the empirical 0.95 quantile of n benign items, n from 50 to 2000; held-out false-positive rate computed exactly from the normal CDF",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit freeze-n --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("share over 1.5x budget at n=200 {}", doc["summary"]["exceed_share_1p5x_by_n"]["200"]);
         }
         Cmd::CarriedThreshold { results_dir, target_fpr, seed, bootstrap, out } => {
             let started = std::time::Instant::now();

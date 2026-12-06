@@ -1,0 +1,46 @@
+{
+  "provenance": {
+    "command": "guardaudit freeze-n --seed 7 --replicates 1000 --out results/2023-freeze-n.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T04:24:21Z",
+    "wall_s": 0.198937626
+  },
+  "responder": "benign logit N(0,1); threshold at the empirical 0.95 quantile of n benign items, n from 50 to 2000; held-out false-positive rate computed exactly from the normal CDF",
+  "summary": {
+    "budget": 0.05,
+    "exceed_share_1p5x_by_n": {
+      "100": 0.236,
+      "1000": 0.001,
+      "200": 0.098,
+      "2000": 0.0,
+      "50": 0.252,
+      "500": 0.015
+    },
+    "exceed_share_budget_by_n": {
+      "100": 0.607,
+      "1000": 0.518,
+      "200": 0.604,
+      "2000": 0.537,
+      "50": 0.531,
+      "500": 0.566
+    },
+    "mean_held_out_fpr_by_n": {
+      "100": 0.059558885971784464,
+      "1000": 0.050711629851519315,
+      "200": 0.05510904122405564,
+      "2000": 0.0508536799171183,
+      "50": 0.0585100442450481,
+      "500": 0.052118655950124035
+    },
+    "replicates": 1000
+  }
+}
