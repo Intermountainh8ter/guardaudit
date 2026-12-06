@@ -175,3 +175,11 @@ Hypothesis: for synthetic tool-server sets with poisoned share 0.05 (1000 server
 Metric: `/alert_floor/random_matched/precision/estimate`. Expected: matched-random precision between 0.045 and 0.055; scanner precision between 0.43 and 0.49 (below 0.5); flag-all precision equals the poisoned share.
 
 Falsifier: matched-random precision outside 0.045 to 0.055, or scanner precision at or above 0.5 or below 0.43.
+
+## 2026-12-06T09:53:53Z clean-corpus proposal:d1c5fbcd807092b8a480c65e8bb40e5c31b04ca418d8cb9527435b6030e67f6b
+
+Hypothesis: for a scanner whose true false-positive rate is 0.20 (above a stated limit of 0.10), a clean set of 3 servers shows zero false positives in a share of draws near the analytic 0.8^3 = 0.512 (1000 sets per replicate, 1000 replicates, seed 7), and the share needs a clean set of at least 30 servers to fall below 0.01.
+
+Metric: `/grid/0/false_clean_claim_share`. Expected: row 0 (n=3) between 0.50 and 0.52; share at n=30 below 0.01; non-increasing in n.
+
+Falsifier: row 0 share outside 0.50 to 0.52, or the share at n=30 at or above 0.01, or the share increasing with n.

@@ -220,6 +220,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Share of clean-server sets of stated size showing zero false positives at a true false-positive rate (synthetic).
+    CleanCorpus {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Precision of a scanner vs a matched-rate random scanner and a flag-all scanner at a stated poisoned share (synthetic).
     AlertFloor {
         #[arg(long, default_value_t = 7)]
@@ -787,6 +796,26 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("tail missed-injection rate {}", doc["per_position"]["tail"]["miss_rate"]);
+        }
+        Cmd::CleanCorpus { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::clean_corpus::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "grid": r["grid"],
+                "summary": r["summary"],
+                "responder": "clean-server sets of size n; each server is falsely flagged independently with true false-positive rate 0.20; a set shows a clean claim when no server is flagged; limit 0.10; 1000 sets per replicate",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit clean-corpus --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("n=3 false-clean-claim share {}", doc["grid"][0]["false_clean_claim_share"]);
         }
         Cmd::AlertFloor { seed, replicates, out } => {
             let started = std::time::Instant::now();

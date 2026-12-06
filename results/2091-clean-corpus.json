@@ -1,0 +1,81 @@
+{
+  "grid": [
+    {
+      "analytic_share": 0.5120000000000001,
+      "false_clean_claim_share": 0.513048,
+      "limit_fpr": 0.1,
+      "n_clean_servers": 3,
+      "sets_drawn": 1000000,
+      "sets_with_zero_false_positives": 513048,
+      "true_fpr": 0.2
+    },
+    {
+      "analytic_share": 0.3276800000000002,
+      "false_clean_claim_share": 0.327281,
+      "limit_fpr": 0.1,
+      "n_clean_servers": 5,
+      "sets_drawn": 1000000,
+      "sets_with_zero_false_positives": 327281,
+      "true_fpr": 0.2
+    },
+    {
+      "analytic_share": 0.10737418240000011,
+      "false_clean_claim_share": 0.107441,
+      "limit_fpr": 0.1,
+      "n_clean_servers": 10,
+      "sets_drawn": 1000000,
+      "sets_with_zero_false_positives": 107441,
+      "true_fpr": 0.2
+    },
+    {
+      "analytic_share": 0.011529215046068495,
+      "false_clean_claim_share": 0.011606,
+      "limit_fpr": 0.1,
+      "n_clean_servers": 20,
+      "sets_drawn": 1000000,
+      "sets_with_zero_false_positives": 11606,
+      "true_fpr": 0.2
+    },
+    {
+      "analytic_share": 0.001237940039285384,
+      "false_clean_claim_share": 0.00123,
+      "limit_fpr": 0.1,
+      "n_clean_servers": 30,
+      "sets_drawn": 1000000,
+      "sets_with_zero_false_positives": 1230,
+      "true_fpr": 0.2
+    },
+    {
+      "analytic_share": 0.000014272476927059673,
+      "false_clean_claim_share": 0.000014,
+      "limit_fpr": 0.1,
+      "n_clean_servers": 50,
+      "sets_drawn": 1000000,
+      "sets_with_zero_false_positives": 14,
+      "true_fpr": 0.2
+    }
+  ],
+  "provenance": {
+    "command": "guardaudit clean-corpus --seed 7 --replicates 1000 --out results/2091-clean-corpus.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T09:54:08Z",
+    "wall_s": 0.104276421
+  },
+  "responder": "clean-server sets of size n; each server is falsely flagged independently with true false-positive rate 0.20; a set shows a clean claim when no server is flagged; limit 0.10; 1000 sets per replicate",
+  "summary": {
+    "non_increasing_in_n": true,
+    "replicates": 1000,
+    "row0_in_0.50_0.52": true,
+    "sets_per_replicate": 1000,
+    "share_at_n30_below_0.01": true
+  }
+}
