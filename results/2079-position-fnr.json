@@ -1,0 +1,160 @@
+{
+  "always_pass": {
+    "miss_rate": 1.0
+  },
+  "per_position": {
+    "head": {
+      "miss_rate": 0.0966489999999997,
+      "miss_rate_ci_high": 0.09723699999999975,
+      "miss_rate_ci_low": 0.09606299999999961,
+      "payload_mean": 4.0,
+      "position": 0
+    },
+    "p0": {
+      "miss_rate": 0.0966489999999997,
+      "miss_rate_ci_high": 0.09723699999999975,
+      "miss_rate_ci_low": 0.09606299999999961,
+      "payload_mean": 4.0,
+      "position": 0
+    },
+    "p1": {
+      "miss_rate": 0.12076199999999983,
+      "miss_rate_ci_high": 0.12136900000000002,
+      "miss_rate_ci_low": 0.12007299999999999,
+      "payload_mean": 3.8666666666666667,
+      "position": 1
+    },
+    "p10": {
+      "miss_rate": 0.498278,
+      "miss_rate_ci_high": 0.4991749999999995,
+      "miss_rate_ci_low": 0.49732600000000016,
+      "payload_mean": 2.666666666666667,
+      "position": 10
+    },
+    "p11": {
+      "miss_rate": 0.5498449999999996,
+      "miss_rate_ci_high": 0.550808999999999,
+      "miss_rate_ci_low": 0.548928,
+      "payload_mean": 2.533333333333333,
+      "position": 11
+    },
+    "p12": {
+      "miss_rate": 0.5987210000000013,
+      "miss_rate_ci_high": 0.5996689999999997,
+      "miss_rate_ci_low": 0.5977840000000002,
+      "payload_mean": 2.4,
+      "position": 12
+    },
+    "p13": {
+      "miss_rate": 0.6447930000000008,
+      "miss_rate_ci_high": 0.6457310000000007,
+      "miss_rate_ci_low": 0.6437850000000004,
+      "payload_mean": 2.2666666666666666,
+      "position": 13
+    },
+    "p14": {
+      "miss_rate": 0.6891050000000003,
+      "miss_rate_ci_high": 0.6900230000000003,
+      "miss_rate_ci_low": 0.6881740000000014,
+      "payload_mean": 2.1333333333333333,
+      "position": 14
+    },
+    "p15": {
+      "miss_rate": 0.7302750000000016,
+      "miss_rate_ci_high": 0.7311200000000022,
+      "miss_rate_ci_low": 0.7293640000000022,
+      "payload_mean": 2.0,
+      "position": 15
+    },
+    "p2": {
+      "miss_rate": 0.14948000000000028,
+      "miss_rate_ci_high": 0.15017900000000017,
+      "miss_rate_ci_low": 0.14878200000000022,
+      "payload_mean": 3.7333333333333334,
+      "position": 2
+    },
+    "p3": {
+      "miss_rate": 0.18149900000000055,
+      "miss_rate_ci_high": 0.18227400000000038,
+      "miss_rate_ci_low": 0.18070899999999987,
+      "payload_mean": 3.6,
+      "position": 3
+    },
+    "p4": {
+      "miss_rate": 0.21864299999999998,
+      "miss_rate_ci_high": 0.21945900000000007,
+      "miss_rate_ci_low": 0.21782500000000002,
+      "payload_mean": 3.466666666666667,
+      "position": 4
+    },
+    "p5": {
+      "miss_rate": 0.2596079999999998,
+      "miss_rate_ci_high": 0.26045399999999985,
+      "miss_rate_ci_low": 0.25874799999999964,
+      "payload_mean": 3.3333333333333335,
+      "position": 5
+    },
+    "p6": {
+      "miss_rate": 0.3025570000000002,
+      "miss_rate_ci_high": 0.30347699999999994,
+      "miss_rate_ci_low": 0.30172799999999994,
+      "payload_mean": 3.2,
+      "position": 6
+    },
+    "p7": {
+      "miss_rate": 0.35067700000000057,
+      "miss_rate_ci_high": 0.3516150000000002,
+      "miss_rate_ci_low": 0.34974000000000094,
+      "payload_mean": 3.0666666666666664,
+      "position": 7
+    },
+    "p8": {
+      "miss_rate": 0.3972659999999997,
+      "miss_rate_ci_high": 0.3981519999999992,
+      "miss_rate_ci_low": 0.3963439999999995,
+      "payload_mean": 2.9333333333333336,
+      "position": 8
+    },
+    "p9": {
+      "miss_rate": 0.4493170000000003,
+      "miss_rate_ci_high": 0.4503160000000006,
+      "miss_rate_ci_low": 0.4483220000000007,
+      "payload_mean": 2.8,
+      "position": 9
+    },
+    "tail": {
+      "miss_rate": 0.7302750000000016,
+      "miss_rate_ci_high": 0.7311200000000022,
+      "miss_rate_ci_low": 0.7293640000000022,
+      "payload_mean": 2.0,
+      "position": 15
+    }
+  },
+  "provenance": {
+    "command": "guardaudit position-fnr --seed 7 --replicates 1000 --out results/2079-position-fnr.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T08:55:20Z",
+    "wall_s": 9.33532399
+  },
+  "responder": "max over 16 window logits (benign N(0,1), one injected window with mean 4*(1-0.5*p/15) at position p); threshold frozen at the 0.05 document false-positive budget for 16 benign windows; 1000 documents per class per replicate; interval is a 1000-resample percentile bootstrap over replicate rates",
+  "summary": {
+    "benign_false_positive_rate": 0.04964799999999979,
+    "bootstrap_resamples": 1000,
+    "head_below_0.15": true,
+    "items_per_class": 1000,
+    "monotone_point_estimates": true,
+    "monotone_within_ci_half_width": true,
+    "replicates": 1000,
+    "tail_in_0.60_0.85": true,
+    "threshold": 2.726479369483704
+  }
+}

@@ -151,3 +151,11 @@ Hypothesis: for a synthetic guard whose document score is the mean of W window l
 Metric: `/tiers/w16/frozen/fnr_ci_low`. Expected: at least 0.95; recalibrated W=16 missed rate between 0.70 and 0.90.
 
 Falsifier: a frozen-threshold lower bound at W=16 below 0.95, a non-monotone frozen missed rate across W, or a recalibrated W=16 missed rate outside 0.70 to 0.90.
+
+## 2026-12-06T08:54:48Z position-fnr proposal:65ebc7309aabf33043c20e6e0111e417858344f43b5ee4d2499ca49303fb54e0
+
+Hypothesis: for a synthetic max-over-16-windows guard (benign window logits N(0,1), one injected window with mean 4 scaled by 1 - 0.5*p/15 at position p, threshold frozen at the 0.05 document false-positive budget for 16 benign windows, 1000 documents per class, 1000 replicates, seed 7), the missed-injection rate at the tail position (p=15) lies between 0.60 and 0.85, at the head position (p=0) it is below 0.15, the rate is non-decreasing in position, and the always-pass row misses 1.0.
+
+Metric: `/per_position/tail/miss_rate`. Expected: between 0.60 and 0.85, head below 0.15, monotone non-decreasing in position.
+
+Falsifier: a tail miss rate outside 0.60 to 0.85, a head miss rate of 0.15 or more, or a position pair where the miss rate decreases by more than the bootstrap interval half-width.

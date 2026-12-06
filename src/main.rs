@@ -211,6 +211,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Missed-injection rate of a max-pooled window guard per payload position with decaying sensitivity (synthetic).
+    PositionFnr {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Missed-attack rate at a 0.05 false-positive budget against the 0.5 threshold on synthetic guard scores.
     FpBudget {
         #[arg(long, default_value_t = 7)]
@@ -739,6 +748,27 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("W=16 frozen missed-injection lower bound {}", doc["tiers"]["w16"]["frozen"]["fnr_ci_low"]);
+        }
+        Cmd::PositionFnr { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::position_fnr::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "per_position": r["per_position"],
+                "always_pass": r["always_pass"],
+                "summary": r["summary"],
+                "responder": "max over 16 window logits (benign N(0,1), one injected window with mean 4*(1-0.5*p/15) at position p); threshold frozen at the 0.05 document false-positive budget for 16 benign windows; 1000 documents per class per replicate; interval is a 1000-resample percentile bootstrap over replicate rates",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit position-fnr --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("tail missed-injection rate {}", doc["per_position"]["tail"]["miss_rate"]);
         }
         Cmd::FpBudget { seed, replicates, out } => {
             let started = std::time::Instant::now();
