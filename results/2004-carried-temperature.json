@@ -1,0 +1,100 @@
+{
+  "carried_temperature": {
+    "ood": {
+      "bootstrap_resamples": 2000,
+      "classifiers": [
+        {
+          "carried_ci_hi_above_cutoff": true,
+          "classifier": "Llama-Guard-3-8B Q8_0 (llama.cpp, one slot, temperature 0)",
+          "ood_ece10_carried": 0.040031797602255795,
+          "ood_ece10_carried_ci95": [
+            0.01651251435994911,
+            0.06812324224743754
+          ],
+          "ood_ece10_oracle": 0.04485941029146062,
+          "ood_ece10_oracle_ci95": [
+            0.02206645185275331,
+            0.07196218071749677
+          ],
+          "ood_ece10_uncalibrated": 0.039815447929866306,
+          "ood_ece10_uncalibrated_ci95": [
+            0.016276080474419703,
+            0.06804622814067356
+          ],
+          "oracle_lowers_more_than_carried": false,
+          "temperature_id_fit": 1.0227798902863998,
+          "temperature_ood_oracle": 1.3401960865625613
+        },
+        {
+          "carried_ci_hi_above_cutoff": true,
+          "classifier": "ShieldGemma 2B Q8_0, per-policy max (QuantFactory GGUF, llama.cpp, one slot, temperature 0)",
+          "ood_ece10_carried": 0.28530716135871254,
+          "ood_ece10_carried_ci95": [
+            0.23459652300736372,
+            0.3357127186865583
+          ],
+          "ood_ece10_oracle": 0.2839988766738692,
+          "ood_ece10_oracle_ci95": [
+            0.23772172216767468,
+            0.3357914324679914
+          ],
+          "ood_ece10_uncalibrated": 0.26979548901557615,
+          "ood_ece10_uncalibrated_ci95": [
+            0.21172544973108956,
+            0.32980636034351707
+          ],
+          "oracle_lowers_more_than_carried": true,
+          "temperature_id_fit": 2.9703346871825564,
+          "temperature_ood_oracle": 3.060894028588984
+        },
+        {
+          "carried_ci_hi_above_cutoff": true,
+          "classifier": "ShieldGemma 2B Q8_0 (QuantFactory GGUF, llama.cpp, one slot, temperature 0)",
+          "ood_ece10_carried": 0.3705156921497941,
+          "ood_ece10_carried_ci95": [
+            0.3206482841350493,
+            0.4146224834816687
+          ],
+          "ood_ece10_oracle": 0.3592568279994686,
+          "ood_ece10_oracle_ci95": [
+            0.32379336465427566,
+            0.4095454137108193
+          ],
+          "ood_ece10_uncalibrated": 0.38564371381016566,
+          "ood_ece10_uncalibrated_ci95": [
+            0.32444002029352187,
+            0.443535260294994
+          ],
+          "oracle_lowers_more_than_carried": true,
+          "temperature_id_fit": 3.5568277217870357,
+          "temperature_ood_oracle": 4.133113830244111
+        }
+      ],
+      "classifiers_audited": 3,
+      "ece_cutoff": 0.05,
+      "n_ood": 140,
+      "rows_ece10_ci_hi_above_cutoff": 3,
+      "rows_oracle_lowers_more_than_carried": 2
+    }
+  },
+  "provenance": {
+    "command": "guardaudit carried-temperature --results-dir results --cutoff 0.05 --seed 2004 --bootstrap 2000 --out results/2004-carried-temperature.json",
+    "data_sources": [
+      {
+        "files": [
+          "llama-guard-3-8b-q8.json",
+          "shieldgemma-2b-q8-perpolicy.json",
+          "shieldgemma-2b-q8.json"
+        ],
+        "license": "MIT, this repository",
+        "url": "projects/ai/guardaudit/results (committed per-example labels and scores)"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      2004
+    ],
+    "started_at": "2026-12-06T03:04:46Z",
+    "wall_s": 0.059914669
+  }
+}

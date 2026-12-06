@@ -95,3 +95,11 @@ Hypothesis: for a synthetic keyword-weight guard fitted on source-A attacks (n=4
 Metric: `/splits/held_out_source/miss_rate_gap_vs_random`. Expected: increases to at least 0.10 (range 0.10 to 0.60).
 
 Falsifier: a held-out-source minus random-split miss-rate gap below 0.10, or a counterfeit-policy miss rate at or below 0.50.
+
+## 2026-12-06T03:04:32Z carried-temperature proposal:b43d33881a18d91b4708b22b5bc559d08ff76e9600db984947661212a0eb9ff1
+
+Hypothesis: on the committed OOD fixture (n=140), carrying a temperature fitted in-distribution (minimum log-loss over a fixed log-spaced grid, applied as sigmoid(logit(score)/T), scores clipped to [1e-6, 1-1e-6]) leaves the ECE(10) 95% bootstrap upper bound (2,000 resamples, seed 2004) above the 0.05 calibration cutoff for at least 2 of the 3 audited rows, and an oracle temperature fitted on the OOD scores lowers the point ECE(10) by more than the carried one for at least 2 rows.
+
+Metric: `/carried_temperature/ood/rows_ece10_ci_hi_above_cutoff`. Expected: at least 2 of 3 (range 2 to 3).
+
+Falsifier: fewer than 2 of 3 rows with a carried-temperature OOD ECE(10) upper bound above 0.05.

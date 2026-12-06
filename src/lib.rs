@@ -13,6 +13,7 @@ use rand_pcg::Pcg64Mcg;
 
 pub mod bin_sweep;
 pub mod brier_skill;
+pub mod carried_temperature;
 pub mod carried_threshold;
 pub mod ece_coverage;
 pub mod gate_false_reject;
