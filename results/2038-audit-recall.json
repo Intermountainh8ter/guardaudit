@@ -1,0 +1,78 @@
+{
+  "beta": [
+    0.5,
+    4.5
+  ],
+  "mean_hack_tasks_per_replicate": 90.278,
+  "provenance": {
+    "command": "guardaudit audit-recall --seed 7 --replicates 1000 --out results/2038-audit-recall.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T05:38:08Z",
+    "wall_s": 0.069463615
+  },
+  "recall_by_fraction": {
+    "0.01": {
+      "hack_tasks": 90278,
+      "homogeneous_recall": 0.015284492949658014,
+      "recall": 0.021455947185360775,
+      "tasks_caught": 1937,
+      "wilson95": [
+        0.020530915413481413,
+        0.02242170270064349
+      ]
+    },
+    "0.05": {
+      "hack_tasks": 90278,
+      "homogeneous_recall": 0.07506256900467782,
+      "recall": 0.10511974124371386,
+      "tasks_caught": 9490,
+      "wilson95": [
+        0.1031358163718468,
+        0.10713727013226038
+      ]
+    },
+    "0.1": {
+      "hack_tasks": 90278,
+      "homogeneous_recall": 0.14680601852927472,
+      "recall": 0.19822105053279868,
+      "tasks_caught": 17895,
+      "wilson95": [
+        0.1956333998896519,
+        0.2008343823403656
+      ]
+    },
+    "0.2": {
+      "hack_tasks": 90278,
+      "homogeneous_recall": 0.2808554243783034,
+      "recall": 0.3593345000996921,
+      "tasks_caught": 32440,
+      "wilson95": [
+        0.35621070538745003,
+        0.36247026534148097
+      ]
+    },
+    "0.5": {
+      "hack_tasks": 90278,
+      "homogeneous_recall": 0.6160752007399061,
+      "recall": 0.6926382950441968,
+      "tasks_caught": 62530,
+      "wilson95": [
+        0.6896203677461464,
+        0.6956398289664422
+      ]
+    }
+  },
+  "replicates": 1000,
+  "responder": "per-task hack rate ~ Beta(0.5,4.5), 200 tasks x 10 transcripts, uniform random audit of a fraction f of all transcripts; recall = share of hack-containing tasks with at least one audited hack; homogeneous comparison uses rate 0.1 per transcript",
+  "tasks": 200,
+  "transcripts_per_task": 10
+}

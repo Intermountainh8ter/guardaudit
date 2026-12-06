@@ -135,3 +135,11 @@ Hypothesis: with benign logits N(0,1), n = c/p seeded benign items per freeze fo
 Metric: `/exceed_share_1p5x/p0.01/c16`. Expected: between 0.01 and 0.08, non-increasing in c.
 
 Falsifier: a share at c=16, p=0.01 below 0.01 or above 0.08, or any increase between consecutive c values within either p.
+
+## 2026-12-06T05:37:55Z audit-recall proposal:a56b33452f744142b653953ddebfdeff6fb58c25357350eae05e38f892cd3424
+
+Hypothesis: with per-task hack rates drawn from Beta(0.5,4.5) (mean 0.1), 200 tasks with 10 transcripts each, and a uniform random fraction f of all transcripts audited (1000 replicates, seed 7), the share of hack-containing tasks with at least one audited hack at f=0.1 lies between 0.15 and 0.45 and exceeds the homogeneous-rate value at the same mean rate (rate 0.1 per transcript, same audit fraction), because hacks cluster in few tasks; recall is non-decreasing in f.
+
+Metric: `/recall_by_fraction/0.1/recall`. Expected: between 0.15 and 0.45, above the homogeneous-formula recall, non-decreasing in f.
+
+Falsifier: recall at f=0.1 outside 0.15 to 0.45, or at or below the homogeneous-formula recall, or decreasing in f.

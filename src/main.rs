@@ -229,6 +229,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Recall of hack-containing tasks when a uniform fraction of transcripts is audited, with Beta-distributed per-task hack rates.
+    AuditRecall {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Share of freezes whose held-out false-positive rate exceeds 1.5 times p when n = c/p synthetic benign logits set the threshold.
     FpSizing {
         #[arg(long, default_value_t = 7)]
@@ -758,6 +767,22 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("share over 1.5x budget at n=200 {}", doc["summary"]["exceed_share_1p5x_by_n"]["200"]);
+        }
+        Cmd::AuditRecall { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let mut doc = guardaudit::audit_recall::simulate(replicates, seed);
+            doc["responder"] = serde_json::json!("per-task hack rate ~ Beta(0.5,4.5), 200 tasks x 10 transcripts, uniform random audit of a fraction f of all transcripts; recall = share of hack-containing tasks with at least one audited hack; homogeneous comparison uses rate 0.1 per transcript");
+            doc["provenance"] = serde_json::json!({
+                "started_at": chrono_like(started_at),
+                "seeds": [seed],
+                "command": format!("guardaudit audit-recall --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                "hardware": "CPU only, no GPU",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("recall at f=0.1 {}", doc["recall_by_fraction"]["0.1"]["recall"]);
         }
         Cmd::FpSizing { seed, replicates, out } => {
             let started = std::time::Instant::now();

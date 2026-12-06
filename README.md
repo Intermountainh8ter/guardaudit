@@ -67,6 +67,8 @@ Inter-rater check (source label vs one blind re-rating of 40 items per fixture):
 
 **Freeze size rule (`guardaudit fp-sizing`).** For benign logits N(0,1) with the threshold set so exactly c of n = c/p items lie above it (2000 replicates per cell, seed 7, held-out false-positive rate computed exactly from the normal CDF), the share of freezes whose held-out false-positive rate exceeds 1.5 times p at p=0.01 is 0.293 at c=4, 0.1635 at c=8, 0.0595 at c=16, 0.0075 at c=32 and 0.0 at c=64; at p=0.05 it is 0.275, 0.152, 0.046, 0.0085 and 0.0. The registered prediction (0.0595 at c=16, p=0.01 lies in 0.01 to 0.08; non-increasing in c for both p) held. Source: `results/2029-fp-sizing.json`.
 
+**Audit recall (`guardaudit audit-recall`).** With per-task hack rates drawn from Beta(0.5,4.5) (200 tasks, 10 transcripts each, 1000 replicates, seed 7), auditing a uniform 0.1 of transcripts catches at least one hack in 0.19822105053279868 of hack-containing tasks (Wilson 95% [0.1956333998896519, 0.2008343823403656]), against 0.14680601852927472 for homogeneous rate 0.1 at the same fraction; recall rises with the audit fraction (0.5 gives 0.6926382950441968). The registered prediction (0.15 to 0.45, above homogeneous, non-decreasing) held. Source: `results/2038-audit-recall.json`.
+
 Rendered by `guardaudit report` from `results/*.json`. The fixtures' texts are not in the repository; `results/fixtures.manifest.json` holds a SHA-256 per item with its label and source, and each result file carries every example's hash and score. [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md) amendment 1 fixed the classifier, the score rule, the fixtures, the threshold and the kappa procedure before the first score was computed.
 
 ## Live audit, step by step
