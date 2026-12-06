@@ -127,3 +127,5 @@ Not in this commit (openly tracked):
 ## License
 
 MIT. See `LICENSE`.
+
+**Harm mix (`guardaudit harm-mix`).** For a synthetic guard blocking class-A attacks with probability 0.9 and class-B attacks with probability 0.3 (2000 attacks per replicate, 1000 replicates, seed 7), mean harm reduction is 0.779692 at class-A share 0.8, 0.6001064999999997 at 0.5 and 0.41987200000000036 at 0.2, a spread of 0.3598199999999997, while macro recall stays between 0.5995993749999999 and 0.6001064999999997 (spread 0.0005071249999997196); the always-allow floor has harm reduction 0.0 and the always-block floor 1.0. The registered prediction (spread 0.30 to 0.42, macro recall spread below 0.02) held. Source: `results/2154-harm-mix.json`.

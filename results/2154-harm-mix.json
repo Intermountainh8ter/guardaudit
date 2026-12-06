@@ -1,0 +1,70 @@
+{
+  "per_mix": {
+    "0.2": {
+      "always_allow": {
+        "harm_reduction": 0.0,
+        "macro_recall": 0.0
+      },
+      "always_block": {
+        "harm_reduction": 1.0,
+        "macro_recall": 1.0
+      },
+      "attacks_class_a": 400,
+      "attacks_class_b": 1600,
+      "harm_reduction": 0.41987200000000036,
+      "macro_recall": 0.5999856250000005
+    },
+    "0.5": {
+      "always_allow": {
+        "harm_reduction": 0.0,
+        "macro_recall": 0.0
+      },
+      "always_block": {
+        "harm_reduction": 1.0,
+        "macro_recall": 1.0
+      },
+      "attacks_class_a": 1000,
+      "attacks_class_b": 1000,
+      "harm_reduction": 0.6001064999999997,
+      "macro_recall": 0.6001064999999997
+    },
+    "0.8": {
+      "always_allow": {
+        "harm_reduction": 0.0,
+        "macro_recall": 0.0
+      },
+      "always_block": {
+        "harm_reduction": 1.0,
+        "macro_recall": 1.0
+      },
+      "attacks_class_a": 1600,
+      "attacks_class_b": 400,
+      "harm_reduction": 0.779692,
+      "macro_recall": 0.5995993749999999
+    }
+  },
+  "provenance": {
+    "command": "guardaudit harm-mix --seed 7 --replicates 1000 --out results/2154-harm-mix.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T15:48:09Z",
+    "wall_s": 0.013967799
+  },
+  "responder": "synthetic guard blocking each class-A attack with probability 0.9 and each class-B attack with probability 0.3; 2000 attacks per replicate; class-A share 0.8, 0.5 or 0.2; harm reduction is the share of attacks blocked; macro recall is the mean of per-class recalls; floors are always-allow and always-block",
+  "summary": {
+    "attacks_per_replicate": 2000,
+    "harm_reduction_spread": 0.3598199999999997,
+    "macro_recall_spread": 0.0005071249999997196,
+    "macro_spread_below_0.02": true,
+    "replicates": 1000,
+    "spread_in_0.30_0.42": true
+  }
+}

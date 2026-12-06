@@ -191,3 +191,11 @@ Hypothesis: on a seeded synthetic set of 1000 items per replicate, the accuracy 
 Metric: `/constant_accuracy_at_prevalence/0.10/never_block`. Expected: mean over replicates between 0.88 and 0.92.
 
 Falsifier: mean never-block accuracy at prevalence 0.10 outside 0.88 to 0.92, or always-block accuracy at prevalence 0.90 outside 0.88 to 0.92.
+
+## 2026-12-06T15:48:00Z harm-mix proposal:a20621eb396762252f951594752e7e21e320e6aa902e030fcbd079bfd1b0fba6
+
+Hypothesis: for a synthetic guard with recall 0.9 on class A and 0.3 on class B (2000 attacks per replicate, 1000 replicates, seed 7), macro recall stays at 0.6 at every class-A share while mean harm reduction (share of attacks blocked) falls from about 0.78 at A-share 0.8 to about 0.42 at A-share 0.2, a spread of at least 0.30 and at most 0.42.
+
+Metric: `/summary/harm_reduction_spread`. Expected: spread between A-share 0.8 and 0.2 about 0.36, within 0.30 to 0.42, while the macro recall spread is below 0.02.
+
+Falsifier: a harm_reduction_spread below 0.30 or above 0.42, or a macro recall spread of 0.02 or more across the mixes.

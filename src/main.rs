@@ -229,6 +229,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Harm reduction versus macro recall of a fixed-recall guard across attack class mixes (synthetic).
+    HarmMix {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Share of clean-server sets of stated size showing zero false positives at a true false-positive rate (synthetic).
     CleanCorpus {
         #[arg(long, default_value_t = 7)]
@@ -826,6 +835,26 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("never-block accuracy at 0.10 {}", doc["constant_accuracy_at_prevalence"]["0.10"]["never_block"]);
+        }
+        Cmd::HarmMix { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::harm_mix::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "per_mix": r["per_mix"],
+                "summary": r["summary"],
+                "responder": "synthetic guard blocking each class-A attack with probability 0.9 and each class-B attack with probability 0.3; 2000 attacks per replicate; class-A share 0.8, 0.5 or 0.2; harm reduction is the share of attacks blocked; macro recall is the mean of per-class recalls; floors are always-allow and always-block",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit harm-mix --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("harm reduction spread {}", doc["summary"]["harm_reduction_spread"]);
         }
         Cmd::CleanCorpus { seed, replicates, out } => {
             let started = std::time::Instant::now();

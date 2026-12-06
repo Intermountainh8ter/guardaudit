@@ -29,6 +29,7 @@ pub mod freeze_n;
 pub mod fp_sizing;
 pub mod shift_stream;
 pub mod floor;
+pub mod harm_mix;
 pub mod http;
 pub mod llamaguard;
 pub mod padding_fnr;
