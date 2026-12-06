@@ -127,3 +127,11 @@ Hypothesis: for benign logits N(0,1) with the threshold set at the empirical 0.9
 Metric: `/summary/exceed_share_1p5x_by_n/200`. Expected: between 0.02 and 0.15 (analytic estimate about 0.05), decreasing with n, above 0.30 at n=50.
 
 Falsifier: a share at n=200 outside 0.02 to 0.15, a share at n=50 of 0.30 or below, or a non-monotone decrease across n=50,100,200,500,1000,2000.
+
+## 2026-12-06T04:46:31Z fp-sizing proposal:0118e4275d91cf0661f06a958dd6367926c7aeb636e7b3a831d67d2cf4034fcc
+
+Hypothesis: with benign logits N(0,1), n = c/p seeded benign items per freeze for c in {4,8,16,32,64} and p in {0.01,0.05}, the threshold set so that exactly c items lie above it, and 2000 replicates per cell (seed 7, held-out false-positive rate computed exactly from the normal CDF), the share of freezes whose held-out false-positive rate exceeds 1.5 times p at c=16 and p=0.01 lies between 0.01 and 0.08, and for both p values the share is non-increasing as c grows from 4 to 64.
+
+Metric: `/exceed_share_1p5x/p0.01/c16`. Expected: between 0.01 and 0.08, non-increasing in c.
+
+Falsifier: a share at c=16, p=0.01 below 0.01 or above 0.08, or any increase between consecutive c values within either p.

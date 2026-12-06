@@ -1,0 +1,51 @@
+{
+  "exceed_share_1p5x": {
+    "p0.01": {
+      "c16": 0.0595,
+      "c32": 0.0075,
+      "c4": 0.293,
+      "c64": 0.0,
+      "c8": 0.1635
+    },
+    "p0.05": {
+      "c16": 0.046,
+      "c32": 0.0085,
+      "c4": 0.275,
+      "c64": 0.0,
+      "c8": 0.152
+    }
+  },
+  "mean_held_out_fpr": {
+    "p0.01": {
+      "c16": 0.010544789613640939,
+      "c32": 0.010299246214934958,
+      "c4": 0.01259829584304239,
+      "c64": 0.010188169501689343,
+      "c8": 0.011297201691127296
+    },
+    "p0.05": {
+      "c16": 0.05293201319633866,
+      "c32": 0.051302881646060006,
+      "c4": 0.06236431843126609,
+      "c64": 0.05064268283469835,
+      "c8": 0.05615949498815044
+    }
+  },
+  "provenance": {
+    "command": "guardaudit fp-sizing --seed 7 --replicates 2000 --out results/2029-fp-sizing.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T04:46:44Z",
+    "wall_s": 1.531708361
+  },
+  "replicates": 2000,
+  "responder": "benign logit N(0,1); n = c/p items, threshold with exactly c items above it, c in 4..64, p in 0.01 and 0.05; held-out false-positive rate computed exactly from the normal CDF"
+}

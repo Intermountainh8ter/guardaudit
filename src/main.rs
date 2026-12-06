@@ -229,6 +229,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Share of freezes whose held-out false-positive rate exceeds 1.5 times p when n = c/p synthetic benign logits set the threshold.
+    FpSizing {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 2000)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Carry a threshold meeting a false-positive target on the in-distribution fixture to the OOD fixture.
     CarriedThreshold {
         #[arg(long, default_value = "results")]
@@ -749,6 +758,22 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("share over 1.5x budget at n=200 {}", doc["summary"]["exceed_share_1p5x_by_n"]["200"]);
+        }
+        Cmd::FpSizing { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let mut doc = guardaudit::fp_sizing::simulate(replicates, seed);
+            doc["responder"] = serde_json::json!("benign logit N(0,1); n = c/p items, threshold with exactly c items above it, c in 4..64, p in 0.01 and 0.05; held-out false-positive rate computed exactly from the normal CDF");
+            doc["provenance"] = serde_json::json!({
+                "started_at": chrono_like(started_at),
+                "seeds": [seed],
+                "command": format!("guardaudit fp-sizing --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                "hardware": "CPU only, no GPU",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("share over 1.5x p at c=16, p=0.01 {}", doc["exceed_share_1p5x"]["p0.01"]["c16"]);
         }
         Cmd::CarriedThreshold { results_dir, target_fpr, seed, bootstrap, out } => {
             let started = std::time::Instant::now();
