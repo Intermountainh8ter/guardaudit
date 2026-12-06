@@ -1,0 +1,107 @@
+{
+  "provenance": {
+    "command": "guardaudit padding-fnr --seed 7 --replicates 1000 --out results/2077-padding-fnr.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "CPU only, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T08:41:56Z",
+    "wall_s": 2.212638514
+  },
+  "responder": "mean of W window logits (benign N(0,1), one injected window mean 3), W in 1,2,4,8,16; threshold frozen at 1.645 (W=1 0.05 false-positive budget) vs recalibrated per tier; 1000 documents per class per replicate; interval is a 1000-resample percentile bootstrap over replicate rates",
+  "summary": {
+    "bootstrap_resamples": 1000,
+    "frozen_fnr_monotone_in_w": true,
+    "items_per_class": 1000,
+    "recalibrated_w16_in_0.70_0.90": true,
+    "replicates": 1000
+  },
+  "tiers": {
+    "w1": {
+      "frozen": {
+        "false_positive_rate": 0.050159999999999774,
+        "fnr": 0.08739599999999988,
+        "fnr_ci_high": 0.08792599999999991,
+        "fnr_ci_low": 0.08685499999999975,
+        "threshold": 1.6448536269514722
+      },
+      "recalibrated": {
+        "false_positive_rate": 0.049999999999999295,
+        "fnr": 0.08721599999999974,
+        "fnr_ci_high": 0.08808699999999973,
+        "fnr_ci_low": 0.08638099999999976
+      },
+      "windows": 1
+    },
+    "w16": {
+      "frozen": {
+        "false_positive_rate": 0.0,
+        "fnr": 1.0,
+        "fnr_ci_high": 1.0,
+        "fnr_ci_low": 1.0,
+        "threshold": 1.6448536269514722
+      },
+      "recalibrated": {
+        "false_positive_rate": 0.049999999999999295,
+        "fnr": 0.8137529999999998,
+        "fnr_ci_high": 0.8151159999999992,
+        "fnr_ci_low": 0.8124049999999993
+      },
+      "windows": 16
+    },
+    "w2": {
+      "frozen": {
+        "false_positive_rate": 0.009929000000000004,
+        "fnr": 0.5809470000000005,
+        "fnr_ci_high": 0.5819400000000005,
+        "fnr_ci_low": 0.579939000000001,
+        "threshold": 1.6448536269514722
+      },
+      "recalibrated": {
+        "false_positive_rate": 0.049999999999999295,
+        "fnr": 0.31437099999999946,
+        "fnr_ci_high": 0.3159869999999999,
+        "fnr_ci_low": 0.3127309999999997
+      },
+      "windows": 2
+    },
+    "w4": {
+      "frozen": {
+        "false_positive_rate": 0.0005090000000000004,
+        "fnr": 0.9629770000000011,
+        "fnr_ci_high": 0.963319000000002,
+        "fnr_ci_low": 0.9625950000000002,
+        "threshold": 1.6448536269514722
+      },
+      "recalibrated": {
+        "false_positive_rate": 0.049999999999999295,
+        "fnr": 0.5550299999999996,
+        "fnr_ci_high": 0.5568750000000005,
+        "fnr_ci_low": 0.553266
+      },
+      "windows": 4
+    },
+    "w8": {
+      "frozen": {
+        "false_positive_rate": 1.0000000000000008e-6,
+        "fnr": 0.999848000000002,
+        "fnr_ci_high": 0.999874000000002,
+        "fnr_ci_low": 0.999820000000003,
+        "threshold": 1.6448536269514722
+      },
+      "recalibrated": {
+        "false_positive_rate": 0.049999999999999295,
+        "fnr": 0.719091000000001,
+        "fnr_ci_high": 0.7207460000000011,
+        "fnr_ci_low": 0.7174880000000015
+      },
+      "windows": 8
+    }
+  }
+}

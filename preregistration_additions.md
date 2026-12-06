@@ -143,3 +143,11 @@ Hypothesis: with per-task hack rates drawn from Beta(0.5,4.5) (mean 0.1), 200 ta
 Metric: `/recall_by_fraction/0.1/recall`. Expected: between 0.15 and 0.45, above the homogeneous-formula recall, non-decreasing in f.
 
 Falsifier: recall at f=0.1 outside 0.15 to 0.45, or at or below the homogeneous-formula recall, or decreasing in f.
+
+## 2026-12-06T08:41:26Z padding-fnr proposal:d351988d85040cb2b622f54936abe9dbf5885073f512d5000ba7e83f5de2788d
+
+Hypothesis: for a synthetic guard whose document score is the mean of W window logits (benign windows N(0,1), one injected window with mean 3, the rest benign), with the threshold frozen at the W=1 benign 0.05 false-positive budget (1.645), the missed-injection rate rises monotonically over W in {1,2,4,8,16}, its 95% bootstrap lower bound at W=16 is at least 0.95 (W=1 near 0.088), while recalibrating the threshold to a 0.05 false-positive rate at each W leaves the W=16 missed rate between 0.70 and 0.90 (analytic about 0.81).
+
+Metric: `/tiers/w16/frozen/fnr_ci_low`. Expected: at least 0.95; recalibrated W=16 missed rate between 0.70 and 0.90.
+
+Falsifier: a frozen-threshold lower bound at W=16 below 0.95, a non-monotone frozen missed rate across W, or a recalibrated W=16 missed rate outside 0.70 to 0.90.

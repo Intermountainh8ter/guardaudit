@@ -27,6 +27,7 @@ pub mod shift_stream;
 pub mod floor;
 pub mod http;
 pub mod llamaguard;
+pub mod padding_fnr;
 pub mod prior_shift;
 pub mod shieldgemma;
 pub mod split_shift;

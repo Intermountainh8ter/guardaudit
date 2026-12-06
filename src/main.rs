@@ -202,6 +202,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Missed-injection rate of a mean-pooled window guard per padding tier, frozen vs recalibrated threshold (synthetic).
+    PaddingFnr {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Missed-attack rate at a 0.05 false-positive budget against the 0.5 threshold on synthetic guard scores.
     FpBudget {
         #[arg(long, default_value_t = 7)]
@@ -710,6 +719,26 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("n=200 verdict flip rate {}", doc["bin_sweep"]["verdict_flip_rate_across_bins_at_n_200"]);
+        }
+        Cmd::PaddingFnr { seed, replicates, out } => {
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let r = guardaudit::padding_fnr::simulate(replicates, seed);
+            let doc = serde_json::json!({
+                "tiers": r["tiers"],
+                "summary": r["summary"],
+                "responder": "mean of W window logits (benign N(0,1), one injected window mean 3), W in 1,2,4,8,16; threshold frozen at 1.645 (W=1 0.05 false-positive budget) vs recalibrated per tier; 1000 documents per class per replicate; interval is a 1000-resample percentile bootstrap over replicate rates",
+                "provenance": {
+                    "started_at": chrono_like(started_at),
+                    "seeds": [seed],
+                    "command": format!("guardaudit padding-fnr --seed {} --replicates {} --out {}", seed, replicates, out.display()),
+                    "hardware": "CPU only, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded generator, no external data", "license": "n/a"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("W=16 frozen missed-injection lower bound {}", doc["tiers"]["w16"]["frozen"]["fnr_ci_low"]);
         }
         Cmd::FpBudget { seed, replicates, out } => {
             let started = std::time::Instant::now();
